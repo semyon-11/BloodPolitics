@@ -165,7 +165,7 @@
 
 <!-- Side cabinets and lamps, arranged symmetrically in the background -->
 <g filter="url(#softShadow)">
-  <g transform="translate(65 490)">
+  <g transform="translate(340 490)">
     <rect x="0" y="64" width="210" height="99" fill="url(#deskWood)" stroke="#422a1c" stroke-width="5"/>
     <rect x="9" y="77" width="192" height="72" fill="#513321" stroke="#b58950" stroke-width="3"/>
     <rect x="24" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
@@ -175,7 +175,7 @@
     <path d="M10 161 V190 M200 161 V190" stroke="#4b2c1d" stroke-width="12"/>
     <path d="M62 53 H150" stroke="#bd9658" stroke-width="5"/>
   </g>
-  <g transform="translate(1325 490)">
+  <g transform="translate(1050 490)">
     <rect x="0" y="64" width="210" height="99" fill="url(#deskWood)" stroke="#422a1c" stroke-width="5"/>
     <rect x="9" y="77" width="192" height="72" fill="#513321" stroke="#b58950" stroke-width="3"/>
     <rect x="24" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
@@ -187,13 +187,13 @@
   </g>
 </g>
 <g>
-  <g transform="translate(140 414)">
+  <g transform="translate(397 444)">
     <path d="M48 0 V78" stroke="#997447" stroke-width="7"/>
     <path d="M10 78 Q48 40 86 78 L77 101 H19Z" fill="#f4ead5" stroke="#b9955b" stroke-width="4"/>
     <path d="M23 82 Q48 59 73 82" fill="none" stroke="#fff9ee" stroke-width="5"/>
     <ellipse cx="48" cy="110" rx="36" ry="7" fill="#9a7542"/>
   </g>
-  <g transform="translate(1373 414)">
+  <g transform="translate(1107 444)">
     <path d="M48 0 V78" stroke="#997447" stroke-width="7"/>
     <path d="M10 78 Q48 40 86 78 L77 101 H19Z" fill="#f4ead5" stroke="#b9955b" stroke-width="4"/>
     <path d="M23 82 Q48 59 73 82" fill="none" stroke="#fff9ee" stroke-width="5"/>
@@ -223,19 +223,7 @@
   </g>
 </g>
 
-<!-- Decorative plants at the extreme edges -->
-<g>
-  <g transform="translate(16 575)">
-    <path d="M20 90 H86 L76 154 H30Z" fill="#9a6d3d" stroke="#5a3924" stroke-width="5"/>
-    <path d="M52 92 Q6 42 18 4 Q50 30 52 92 Q64 25 100 4 Q102 51 52 92 Q24 45 3 48 Q22 84 52 92" fill="#3c6342" stroke="#274b33" stroke-width="4"/>
-    <path d="M52 94 Q35 17 58 0 Q77 47 52 94" fill="#66804d"/>
-  </g>
-  <g transform="translate(1498 575)">
-    <path d="M20 90 H86 L76 154 H30Z" fill="#9a6d3d" stroke="#5a3924" stroke-width="5"/>
-    <path d="M52 92 Q6 42 18 4 Q50 30 52 92 Q64 25 100 4 Q102 51 52 92 Q24 45 3 48 Q22 84 52 92" fill="#3c6342" stroke="#274b33" stroke-width="4"/>
-    <path d="M52 94 Q35 17 58 0 Q77 47 52 94" fill="#66804d"/>
-  </g>
-</g>
+<!-- Open wall and clear floor edges: no plants overlap the side furnishings. -->
 
 <!-- Chair rail, baseboard and continuous polished floor -->
 <path d="M0 684 Q800 704 1600 684" fill="none" stroke="#76512f" stroke-width="13"/>
@@ -248,17 +236,21 @@
   <path d="M0 760 H1600 M0 812 H1600 M0 864 H1600"/>
   <path d="M120 720 V900 M380 720 V900 M640 720 V900 M900 720 V900 M1160 720 V900 M1420 720 V900"/>
 </g>
+<g fill="none" stroke="#e2c18d" stroke-opacity=".09" stroke-width="2">
+  <path d="M55 744 Q250 736 430 744 T820 744 T1210 744 T1550 744"/>
+  <path d="M60 885 Q320 876 510 885 T950 885 T1515 885"/>
+</g>
 <g fill="none" stroke="#3b2519" stroke-opacity=".23" stroke-width="3">
   <path d="M0 786 Q400 777 800 786 T1600 786 M0 840 Q400 831 800 840 T1600 840"/>
 </g>
-<!-- Oval blue carpet with woven border; placed beneath the fighters in depth -->
-<ellipse cx="800" cy="832" rx="790" ry="139" fill="#182c48" opacity=".58"/>
-<ellipse cx="800" cy="822" rx="782" ry="132" fill="url(#blueRug)" stroke="#b9965d" stroke-width="11"/>
-<ellipse cx="800" cy="822" rx="758" ry="112" fill="url(#rugMotif)" stroke="#d6bd85" stroke-width="3"/>
-<ellipse cx="800" cy="822" rx="729" ry="91" fill="none" stroke="#a98b57" stroke-width="4" stroke-dasharray="5 9"/>
-<ellipse cx="800" cy="822" rx="190" ry="65" fill="#243f62" stroke="#c7a66c" stroke-width="6" opacity=".88"/>
-<ellipse cx="800" cy="822" rx="173" ry="52" fill="none" stroke="#d8c18e" stroke-opacity=".68" stroke-width="2"/>
-<path d="M800 778 L813 811 L848 812 L820 833 L830 867 L800 847 L770 867 L780 833 L752 812 L787 811Z" fill="#b8995c" opacity=".45"/>
+<!-- A properly scaled, flat oval rug: it sits on the floor and leaves a visible wood border. -->
+<ellipse cx="800" cy="824" rx="754" ry="82" fill="#182c48" opacity=".22"/>
+<ellipse cx="800" cy="820" rx="740" ry="76" fill="url(#blueRug)" stroke="#b9965d" stroke-width="9"/>
+<ellipse cx="800" cy="820" rx="718" ry="62" fill="url(#rugMotif)" stroke="#d6bd85" stroke-width="2.5"/>
+<ellipse cx="800" cy="820" rx="690" ry="47" fill="none" stroke="#a98b57" stroke-width="3" stroke-dasharray="4 8"/>
+<ellipse cx="800" cy="820" rx="188" ry="34" fill="#243f62" stroke="#c7a66c" stroke-width="5" opacity=".88"/>
+<ellipse cx="800" cy="820" rx="170" ry="26" fill="none" stroke="#d8c18e" stroke-opacity=".68" stroke-width="2"/>
+<path d="M800 793 L811 812 L835 813 L818 827 L826 848 L800 835 L774 848 L782 827 L765 813 L789 812Z" fill="#b8995c" opacity=".38"/>
 
 <!-- Soft vignette and daylight ambience -->
 <rect width="1600" height="900" fill="url(#daylight)" opacity=".08"/>
