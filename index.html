@@ -249,12 +249,15 @@
     }
 
     .selection-columns {
+      width: min(88vw, 1480px);
       flex: 1;
       min-height: 0;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1px;
-      padding: 0 22px 110px;
+      align-items: stretch;
+      gap: 22px;
+      padding: 0 0 110px;
     }
 
     .selection-panel {
@@ -316,12 +319,12 @@
     .character-card {
       appearance: none;
       min-width: 0;
-      height: clamp(190px, 22vh, 232px);
+      height: clamp(145px, 19vh, 190px);
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 7px;
-      padding: 6px;
+      gap: 0;
+      padding: 5px;
       overflow: hidden;
       border: 1.5px solid rgba(116, 31, 42, .72);
       border-radius: 3px;
@@ -352,7 +355,7 @@
     .character-card img {
       display: block;
       width: 100%;
-      height: calc(100% - 68px);
+      height: 100%;
       min-height: 0;
       flex: 1 1 auto;
       object-fit: cover;
@@ -366,17 +369,6 @@
     .character-card.is-selected img,
     .character-card:hover img {
       filter: grayscale(.05) contrast(1.08) brightness(.98);
-    }
-
-    .character-card span {
-      min-height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 3px;
-      overflow-wrap: anywhere;
-      color: inherit;
-      font: 800 var(--ui-font-size)/1.02 var(--ui-font);
     }
 
     .selection-start-button {
@@ -402,16 +394,15 @@
     .selection-pause-dialog { z-index: 5; }
 
     @media (max-width: 1180px) {
-      .character-grid { gap: 7px; padding: 10px; }
-      .character-card { height: clamp(178px, 21vh, 210px); padding: 5px; }
-      .selection-columns { padding-left: 12px; padding-right: 12px; }
+      .selection-columns { width: min(92vw, 1180px); gap: 14px; }
+      .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+      .character-card { height: clamp(145px, 19vh, 180px); padding: 5px; }
     }
 
     @media (max-height: 760px) {
       .selection-screen-title { flex-basis: 54px; }
       .selection-panel-heading { min-height: 58px; }
-      .character-card { height: 175px; }
-      .character-card span { min-height: 50px; }
+      .character-card { height: 150px; }
       .selection-columns { padding-bottom: 94px; }
       .selection-start-button { bottom: 14px; }
     }
@@ -710,11 +701,7 @@
         image.decoding = "async";
         image.referrerPolicy = "no-referrer";
 
-        const name = document.createElement("span");
-        name.textContent = fighter.name;
-
         card.appendChild(image);
-        card.appendChild(name);
         card.addEventListener("click", () => {
           if (side === "player") playerSelectedId = fighter.id;
           else botSelectedId = fighter.id;
