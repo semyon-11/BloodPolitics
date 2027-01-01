@@ -430,8 +430,8 @@
       display: block;
       width: 100%;
       height: 100%;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      image-rendering: auto;
+      touch-action: none;
       cursor: none;
     }
 
@@ -591,7 +591,7 @@
   </section>
 
   <section class="arena-screen" id="arenaScreen" aria-label="Арена — Овальный кабинет" tabindex="-1" hidden>
-    <canvas class="arena-canvas" id="gameCanvas" width="640" height="360" aria-label="Пиксельная арена Овального кабинета"></canvas>
+    <canvas class="arena-canvas" id="gameCanvas" width="1600" height="900" aria-label="Векторная арена Овального кабинета"></canvas>
     <div class="arena-vignette" aria-hidden="true"></div>
 
     <div class="pause-overlay" id="pauseOverlay" hidden>
@@ -644,7 +644,6 @@
       "?width=900";
 
     const middleIndex = (portraits.length - 1) / 2;
-
     const menuScreen = document.querySelector(".menu");
     const playButton = document.getElementById("playButton");
     const characterSelectScreen = document.getElementById("characterSelectScreen");
@@ -656,7 +655,6 @@
     const selectionPauseOverlay = document.getElementById("selectionPauseOverlay");
     const returnToSelectionButton = document.getElementById("returnToSelectionButton");
     const exitSelectionMenuButton = document.getElementById("exitSelectionMenuButton");
-
     const arenaScreen = document.getElementById("arenaScreen");
     const pauseOverlay = document.getElementById("pauseOverlay");
     const resumeButton = document.getElementById("resumeButton");
@@ -667,433 +665,993 @@
 
     const gameCanvas = document.getElementById("gameCanvas");
     const gameCtx = gameCanvas.getContext("2d", { alpha: false });
-    gameCtx.imageSmoothingEnabled = false;
 
-    const WORLD_WIDTH = 640;
-    const WORLD_HEIGHT = 360;
-    const FLOOR_Y = 330;
+    const WORLD_WIDTH = 1600;
+    const WORLD_HEIGHT = 900;
+    const FLOOR_Y = 790;
+    const GRAVITY = 1720;
+    const MOVE_SPEED = 390;
+    const JUMP_SPEED = -790;
 
-    const arenaBackground = new Image();
-    let arenaBackgroundReady = false;
-    arenaBackground.onload = () => { arenaBackgroundReady = true; };
-    arenaBackground.onerror = () => { arenaBackgroundReady = false; };
-    arenaBackground.src = "assets/oval-office-pixel.webp";
+    // Distinct visual profiles let every fighter selected in the roster appear
+    // as an individual vector character instead of a generic colored dummy.
+    const appearances = {
+      putin: { skin:"#e8c8aa", shade:"#c99578", hair:"#aaa49a", hairDark:"#77746f", suit:"#202b39", suitLight:"#394655", tie:"#8a1828", build:1.02, hairStyle:"receding", age:0.9, face:"narrow" },
+      macron: { skin:"#efc9a8", shade:"#ca987d", hair:"#302b29", hairDark:"#171719", suit:"#202a3a", suitLight:"#3d4a5e", tie:"#172b50", build:0.94, hairStyle:"neat", age:0.55, face:"long" },
+      kennedy: { skin:"#e9c4a1", shade:"#bd8d70", hair:"#4b382d", hairDark:"#29211d", suit:"#242d38", suitLight:"#46505a", tie:"#6c1b25", build:0.96, hairStyle:"full", age:0.45, face:"long" },
+      "theodore-roosevelt": { skin:"#e9c19b", shade:"#b98263", hair:"#55402e", hairDark:"#30231c", suit:"#332b28", suitLight:"#55443a", tie:"#7a1b24", build:1.12, hairStyle:"full", age:0.9, facial:"moustache", face:"round" },
+      reagan: { skin:"#e8c6a6", shade:"#c39172", hair:"#b39b78", hairDark:"#81715d", suit:"#27313b", suitLight:"#4c5966", tie:"#6b1d28", build:1.04, hairStyle:"full", age:0.8, face:"long" },
+      nixon: { skin:"#e5bea0", shade:"#b98569", hair:"#38312c", hairDark:"#201c1a", suit:"#242a31", suitLight:"#414c56", tie:"#74202a", build:1.03, hairStyle:"side", age:0.85, face:"long" },
+      "de-gaulle": { skin:"#e8c7a8", shade:"#c29274", hair:"#aaa69e", hairDark:"#77746d", suit:"#222a33", suitLight:"#46515b", tie:"#6c2029", build:1.02, hairStyle:"receding", age:0.95, face:"long" },
+      khrushchev: { skin:"#edc9a6", shade:"#c48e70", hair:"#c2b7a6", hairDark:"#8c857a", suit:"#34333a", suitLight:"#54515a", tie:"#71202a", build:1.16, hairStyle:"bald", age:0.95, face:"round" },
+      bush: { skin:"#eac5a2", shade:"#bf8c6e", hair:"#a58b68", hairDark:"#74634e", suit:"#27313c", suitLight:"#485866", tie:"#85202b", build:0.98, hairStyle:"short", age:0.7, face:"long" },
+      clinton: { skin:"#edc8a6", shade:"#c48f70", hair:"#a8a49a", hairDark:"#77746d", suit:"#26313c", suitLight:"#4a5865", tie:"#6f1d2a", build:1.04, hairStyle:"full", age:0.72, face:"long" },
+      mao: { skin:"#e7bb96", shade:"#b98262", hair:"#242323", hairDark:"#111113", suit:"#333b43", suitLight:"#4c5963", tie:"#7b202b", build:1.08, hairStyle:"swept", age:0.9, face:"round" },
+      castro: { skin:"#dcae88", shade:"#a97659", hair:"#292522", hairDark:"#111111", suit:"#394235", suitLight:"#58634c", tie:"#303b2d", build:1.12, hairStyle:"curly", age:0.95, facial:"beard", face:"long" },
+      indira: { skin:"#c9916d", shade:"#98654b", hair:"#222022", hairDark:"#101013", suit:"#34333b", suitLight:"#56515b", tie:"#74303a", build:0.9, hairStyle:"long", age:0.75, face:"soft", female:true },
+      truman: { skin:"#e9c2a0", shade:"#bd8869", hair:"#aaa294", hairDark:"#77736d", suit:"#343039", suitLight:"#544d56", tie:"#76202a", build:1.04, hairStyle:"side", age:0.9, face:"round" },
+      "john-paul": { skin:"#edc9a8", shade:"#c29174", hair:"#d1cabe", hairDark:"#99938a", suit:"#eee8dc", suitLight:"#ffffff", tie:"#b8a47b", build:0.95, hairStyle:"short", age:0.9, face:"long", clerical:true },
+      johnson: { skin:"#e8c3a1", shade:"#bd896b", hair:"#73614c", hairDark:"#46392d", suit:"#2d3034", suitLight:"#4b535b", tie:"#79202b", build:1.14, hairStyle:"side", age:0.85, face:"long" }
+    };
 
-    // One-way collision surfaces placed over the furniture tops in the background art.
+    function getAppearance(id) {
+      return appearances[id] || appearances.putin;
+    }
+
     const arenaPlatforms = [
-      { x: 0, y: FLOOR_Y, width: WORLD_WIDTH, kind: "floor" },
-      { x: 43, y: 168, width: 135, kind: "sofa-back" },
-      { x: 462, y: 168, width: 135, kind: "sofa-back" },
-      { x: 48, y: 211, width: 172, kind: "sofa-seat" },
-      { x: 420, y: 211, width: 172, kind: "sofa-seat" },
-      { x: 182, y: 194, width: 65, kind: "armchair" },
-      { x: 393, y: 194, width: 65, kind: "armchair" },
-      { x: 238, y: 170, width: 166, kind: "desk" },
-      { x: 37, y: 230, width: 59, kind: "side-table" },
-      { x: 544, y: 230, width: 59, kind: "side-table" },
-      { x: 258, y: 232, width: 124, kind: "coffee-table" }
+      { x: 35, y: FLOOR_Y, width: 1530, kind:"floor" },
+      { x: 100, y: 650, width: 365, kind:"sofa" },
+      { x: 1135, y: 650, width: 365, kind:"sofa" },
+      { x: 490, y: 690, width: 160, kind:"chair" },
+      { x: 950, y: 690, width: 160, kind:"chair" },
+      { x: 650, y: 710, width: 300, kind:"coffee" },
+      { x: 720, y: 620, width: 330, kind:"desk" },
+      { x: 20, y: 710, width: 90, kind:"side" },
+      { x: 1490, y: 710, width: 90, kind:"side" }
     ];
 
     const game = {
-      keys: { left: false, right: false },
-      jumpQueued: false,
-      player: {
-        x: 120, y: FLOOR_Y - 28, width: 20, height: 28,
-        vy: 0, vx: 0, grounded: true, facing: 1, attackTimer: 0
-      },
-      bot: {
-        x: 500, y: FLOOR_Y - 28, width: 20, height: 28,
-        vy: 0, vx: 0, grounded: true, facing: -1, flashTimer: 0
-      },
-      frameId: 0,
-      lastFrameTime: 0
+      keys: { left:false, right:false },
+      jumpQueued:false,
+      player:null,
+      bot:null,
+      frameId:0,
+      lastFrameTime:0
     };
 
-    function drawFallbackOvalOffice() {
-      const c = gameCtx;
-      c.fillStyle = "#ddc19a";
-      c.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-      c.fillStyle = "#243e68";
-      c.fillRect(0, 158, WORLD_WIDTH, WORLD_HEIGHT - 158);
-      c.fillStyle = "#d9b76c";
-      c.fillRect(0, 150, WORLD_WIDTH, 7);
-      c.fillStyle = "#f0d8a9";
-      c.fillRect(135, 26, 370, 122);
-      c.fillStyle = "#7b3b25";
-      for (let i = 0; i < 3; i++) {
-        const x = 150 + i * 125;
-        c.fillRect(x, 36, 105, 112);
-        c.fillStyle = "#7dc1db";
-        c.fillRect(x + 5, 41, 95, 102);
-        c.fillStyle = "#fff0cf";
-        c.fillRect(x + 49, 41, 4, 102);
-        c.fillRect(x + 5, 86, 95, 4);
-        c.fillStyle = "#7b3b25";
-      }
-      c.fillStyle = "#a66d32";
-      c.fillRect(0, 12, 640, 16);
-      c.fillRect(124, 18, 18, 135);
-      c.fillRect(500, 18, 18, 135);
-      c.fillStyle = "#5b2a1b";
-      c.fillRect(240, 147, 160, 40);
-      c.fillStyle = "#9d6234";
-      c.fillRect(246, 143, 148, 7);
-      c.fillStyle = "#d8c09a";
-      c.fillRect(40, 205, 170, 47);
-      c.fillRect(430, 205, 170, 47);
-      c.fillStyle = "#67412e";
-      c.fillRect(252, 229, 136, 10);
+    function makeEntity(x, fighterId, facing) {
+      return {
+        x:x, y:FLOOR_Y-198, width:92, height:198,
+        vx:0, vy:0, grounded:true, facing:facing,
+        attackTimer:0, attackHit:false, hitTimer:0,
+        walkTime:0, fighterId:fighterId
+      };
     }
 
-    function drawPixelDummy(entity, palette, isPlayer) {
-      const c = gameCtx;
-      const x = Math.round(entity.x);
-      const y = Math.round(entity.y);
-      const attack = isPlayer && entity.attackTimer > 0;
+    function roundedRect(c, x, y, w, h, r) {
+      const radius = Math.min(r, w/2, h/2);
+      c.beginPath();
+      c.moveTo(x+radius,y);
+      c.arcTo(x+w,y,x+w,y+h,radius);
+      c.arcTo(x+w,y+h,x,y+h,radius);
+      c.arcTo(x,y+h,x,y,radius);
+      c.arcTo(x,y,x+w,y,radius);
+      c.closePath();
+    }
 
-      // Small pixel shadow keeps the test objects grounded on the furniture.
-      c.fillStyle = "rgba(0, 0, 0, .42)";
-      c.fillRect(x + 2, y + entity.height + 1, entity.width - 4, 3);
-      c.fillRect(x + 5, y + entity.height + 4, entity.width - 10, 1);
+    function fillRounded(c,x,y,w,h,r,fill,stroke,lineWidth) {
+      roundedRect(c,x,y,w,h,r);
+      c.fillStyle = fill;
+      c.fill();
+      if (stroke) {
+        c.lineWidth = lineWidth || 2;
+        c.strokeStyle = stroke;
+        c.stroke();
+      }
+    }
 
-      // Head and torso: deliberately abstract placeholders, not final fighters.
-      c.fillStyle = palette.outline;
-      c.fillRect(x + 3, y + 1, 14, 10);
-      c.fillRect(x + 2, y + 10, 16, 12);
-      c.fillRect(x + 4, y + 21, 5, 6);
-      c.fillRect(x + 12, y + 21, 5, 6);
-      c.fillRect(x, y + 12, 3, 8);
-      c.fillRect(x + 17, y + 12, 3, 8);
-
-      c.fillStyle = palette.main;
-      c.fillRect(x + 4, y + 2, 12, 8);
-      c.fillRect(x + 4, y + 11, 12, 9);
-      c.fillRect(x + 5, y + 22, 3, 4);
-      c.fillRect(x + 13, y + 22, 3, 4);
-      c.fillRect(x + 1, y + 13, 2, 6);
-      c.fillRect(x + 17, y + 13, 2, 6);
-
-      c.fillStyle = palette.light;
-      c.fillRect(x + 5, y + 2, 10, 2);
-      c.fillRect(x + 5, y + 11, 10, 2);
-      c.fillRect(x + 5, y + 16, 3, 2);
-
-      c.fillStyle = "#f2d8ad";
-      c.fillRect(x + 6, y + 5, 2, 2);
-      c.fillRect(x + 12, y + 5, 2, 2);
-
-      if (attack) {
-        const armY = y + 14;
-        const armStart = entity.facing > 0 ? x + 16 : x - 2;
-        const armEnd = entity.facing > 0 ? x + 26 : x - 10;
-        c.fillStyle = palette.outline;
-        c.fillRect(armStart, armY, 11, 5);
-        c.fillStyle = palette.light;
-        c.fillRect(armEnd, armY + 1, 5, 3);
-        c.fillStyle = "#f6d58b";
-        c.fillRect(entity.facing > 0 ? x + 25 : x - 13, armY - 3, 3, 2);
-        c.fillRect(entity.facing > 0 ? x + 27 : x - 14, armY + 5, 3, 2);
+    function drawFlag(c, x, y, w, h, presidential) {
+      c.save();
+      c.fillStyle = "#b58a48";
+      c.fillRect(x-5,y-8,8,h+35);
+      const wave = c.createLinearGradient(x,y,x+w,y+h);
+      wave.addColorStop(0,"#fff0cf");
+      wave.addColorStop(.5,"#cfb27d");
+      wave.addColorStop(1,"#8d693d");
+      c.fillStyle = wave;
+      c.beginPath();
+      c.moveTo(x,y);
+      c.bezierCurveTo(x+w*.25,y-7,x+w*.7,y+10,x+w,y+2);
+      c.lineTo(x+w,h+y);
+      c.bezierCurveTo(x+w*.65,y+h+8,x+w*.28,y+h-5,x,y+h);
+      c.closePath();
+      c.fill();
+      c.save();
+      c.beginPath();
+      c.moveTo(x,y);
+      c.bezierCurveTo(x+w*.25,y-7,x+w*.7,y+10,x+w,y+2);
+      c.lineTo(x+w,y+h);
+      c.bezierCurveTo(x+w*.65,y+h+8,x+w*.28,y+h-5,x,y+h);
+      c.closePath();
+      c.clip();
+      if (presidential) {
+        c.fillStyle = "#182b43";
+        c.fillRect(x,y,w,h);
+        c.strokeStyle = "rgba(235,220,187,.9)";
+        c.lineWidth = 3;
+        for (let i=0;i<5;i++) {
+          c.beginPath();
+          c.moveTo(x+4,y+8+i*14);
+          c.lineTo(x+w-4,y+8+i*14);
+          c.stroke();
+        }
+        c.fillStyle = "#d5b46d";
+        c.beginPath();
+        c.arc(x+w*.53,y+h*.48,Math.min(w,h)*.18,0,Math.PI*2);
+        c.fill();
+        c.fillStyle = "#24384c";
+        c.beginPath();
+        c.arc(x+w*.53,y+h*.48,Math.min(w,h)*.12,0,Math.PI*2);
+        c.fill();
+        c.fillStyle = "#e7d5a6";
+        c.font = "bold 18px Georgia";
+        c.textAlign = "center";
+        c.fillText("★",x+w*.53,y+h*.55);
       } else {
-        c.fillStyle = palette.outline;
-        c.fillRect(x + 1, y + 14, 3, 4);
-        c.fillRect(x + 16, y + 14, 3, 4);
+        c.fillStyle = "#f6f2e8";
+        c.fillRect(x,y,w,h);
+        for (let i=0;i<7;i++) {
+          c.fillStyle = i%2 ? "#ad2938" : "#f7f0e4";
+          c.fillRect(x,y+i*h/7,w,h/14);
+        }
+        c.fillStyle = "#203b62";
+        c.fillRect(x,y,w*.43,h*.52);
+        c.fillStyle = "#fff3d2";
+        for (let row=0;row<4;row++) for (let col=0;col<4;col++) {
+          c.beginPath();
+          c.arc(x+8+col*10,y+7+row*9,1.5,0,Math.PI*2);
+          c.fill();
+        }
+      }
+      c.restore();
+      c.restore();
+    }
+
+    function drawWindow(c,x,y,w,h) {
+      const glass = c.createLinearGradient(0,y,0,y+h);
+      glass.addColorStop(0,"#8eb1bc");
+      glass.addColorStop(.58,"#c1d3c5");
+      glass.addColorStop(1,"#6e8868");
+      fillRounded(c,x,y,w,h,5,glass,"#79552e",9);
+      c.save();
+      roundedRect(c,x+6,y+6,w-12,h-12,2);
+      c.clip();
+      c.fillStyle = "#d9e1d8";
+      c.fillRect(x+8,y+8,w-16,h*.32);
+      c.fillStyle = "#a9c6c7";
+      c.fillRect(x+8,y+h*.32,w-16,h*.28);
+      c.fillStyle = "#6a8767";
+      c.beginPath();
+      c.moveTo(x+8,y+h*.73);
+      c.quadraticCurveTo(x+w*.25,y+h*.52,x+w*.46,y+h*.73);
+      c.quadraticCurveTo(x+w*.72,y+h*.47,x+w-8,y+h*.7);
+      c.lineTo(x+w-8,y+h);
+      c.lineTo(x+8,y+h);
+      c.closePath();
+      c.fill();
+      for (let i=0;i<7;i++) {
+        const tx=x+20+i*(w-40)/6;
+        c.fillStyle=i%2?"#496d54":"#527858";
+        c.beginPath();
+        c.arc(tx,y+h*.66,22+(i%3)*8,0,Math.PI*2);
+        c.fill();
+      }
+      c.fillStyle="rgba(255,255,255,.24)";
+      c.fillRect(x+w*.16,y+12,7,h-24);
+      c.restore();
+      c.fillStyle="#8f6638";
+      c.fillRect(x+w*.49-5,y+5,10,h-10);
+      c.fillRect(x+5,y+h*.5-5,w-10,10);
+      c.fillStyle="#d0ad70";
+      c.fillRect(x-5,y+h-2,w+10,13);
+    }
+
+    function drawCurtain(c,x,y,w,h,side) {
+      const g=c.createLinearGradient(x,y,x+w,y);
+      g.addColorStop(0,"#76512c");
+      g.addColorStop(.18,"#c69b56");
+      g.addColorStop(.38,"#e0bf79");
+      g.addColorStop(.58,"#a87a3c");
+      g.addColorStop(.78,"#dbb66e");
+      g.addColorStop(1,"#805a31");
+      c.fillStyle=g;
+      c.beginPath();
+      c.moveTo(x,y);
+      c.quadraticCurveTo(x+w*.35,y+18,x+w*.45,y+70);
+      c.lineTo(x+w*.33,y+h);
+      c.lineTo(x,y+h);
+      c.closePath();
+      c.fill();
+      c.strokeStyle="rgba(77,48,24,.38)";
+      c.lineWidth=4;
+      for(let i=1;i<6;i++){
+        const xx=x+i*w/7;
+        c.beginPath();
+        c.moveTo(xx,y+8);
+        c.bezierCurveTo(xx+w*.08,y+h*.26,xx-w*.04,y+h*.68,xx-w*.08,y+h);
+        c.stroke();
+      }
+      c.fillStyle="#e7cb88";
+      c.beginPath();
+      c.moveTo(x,y+h-26);
+      c.quadraticCurveTo(x+w*.5,y+h+12,x+w,y+h-26);
+      c.lineTo(x+w,y+h);
+      c.lineTo(x,y+h);
+      c.closePath();
+      c.fill();
+      c.fillStyle="#a17a42";
+      c.fillRect(x,y+h-8,w,8);
+      if (side===0) {
+        c.fillStyle="#dfc17a";
+        c.fillRect(x+w*.42,y+35,7,h-65);
+      }
+    }
+
+    function drawOvalOfficeBackground() {
+      const c=gameCtx;
+      const wall=c.createLinearGradient(0,0,0,720);
+      wall.addColorStop(0,"#f1e4c9");
+      wall.addColorStop(.56,"#d9c5a2");
+      wall.addColorStop(1,"#b79a70");
+      c.fillStyle=wall;
+      c.fillRect(0,0,WORLD_WIDTH,WORLD_HEIGHT);
+
+      // Architectural wall panels and upper cornice.
+      c.fillStyle="#6d4b2d";
+      c.fillRect(0,0,WORLD_WIDTH,28);
+      c.fillStyle="#d2b67d";
+      c.fillRect(0,28,WORLD_WIDTH,12);
+      c.fillStyle="#f2e5c8";
+      c.fillRect(0,40,WORLD_WIDTH,8);
+      for(let x=35;x<WORLD_WIDTH;x+=205){
+        fillRounded(c,x,65,174,545,4,"rgba(255,248,229,.16)","rgba(130,96,53,.32)",3);
+        c.fillStyle="rgba(111,77,42,.18)";
+        c.fillRect(x+8,72,3,530);
+        c.fillRect(x+163,72,3,530);
       }
 
-      if (!isPlayer && entity.flashTimer > 0) {
-        c.fillStyle = "rgba(255, 236, 192, .65)";
-        c.fillRect(x - 2, y - 2, 24, 32);
+      // Central windows looking onto the White House lawn.
+      drawWindow(c,420,105,245,410);
+      drawWindow(c,680,105,245,410);
+      drawWindow(c,940,105,245,410);
+      c.fillStyle="#73502e";
+      c.fillRect(397,84,770,18);
+      c.fillStyle="#d7b878";
+      c.fillRect(397,78,770,8);
+      drawCurtain(c,362,92,95,445,0);
+      drawCurtain(c,1164,92,95,445,1);
+      c.fillStyle="#85603a";
+      c.fillRect(355,84,910,15);
+      c.fillStyle="#e0c386";
+      c.fillRect(355,75,910,9);
+
+      // Wall molding and decorative panels.
+      c.fillStyle="#8b673d";
+      c.fillRect(0,570,WORLD_WIDTH,15);
+      c.fillStyle="#e3d1ac";
+      c.fillRect(0,585,WORLD_WIDTH,12);
+      c.fillStyle="#9c7748";
+      c.fillRect(0,604,WORLD_WIDTH,6);
+      for(let x=25;x< WORLD_WIDTH;x+=185){
+        fillRounded(c,x,625,150,110,2,"#d6c29c","#9b7747",5);
+        c.fillStyle="rgba(255,255,255,.23)";
+        c.fillRect(x+9,634,4,91);
       }
+
+      drawFlag(c,170,210,90,175,false);
+      drawFlag(c,1340,210,90,175,true);
+
+      // A framed presidential seal between the windows.
+      c.fillStyle="#a47b42";
+      c.beginPath(); c.arc(800,65,35,0,Math.PI*2); c.fill();
+      c.fillStyle="#e4cf9d";
+      c.beginPath(); c.arc(800,65,27,0,Math.PI*2); c.fill();
+      c.fillStyle="#24405a";
+      c.beginPath(); c.arc(800,65,21,0,Math.PI*2); c.fill();
+      c.fillStyle="#d8bd79";
+      c.font="bold 20px Georgia";
+      c.textAlign="center";
+      c.fillText("★",800,72);
+
+      // Floor and a large blue oval rug with fine gold ornamentation.
+      const floor=c.createLinearGradient(0,700,0,900);
+      floor.addColorStop(0,"#6f4b2e");
+      floor.addColorStop(.22,"#8a6038");
+      floor.addColorStop(1,"#3e281d");
+      c.fillStyle=floor;
+      c.fillRect(0,700,WORLD_WIDTH,200);
+      c.fillStyle="#4a3325";
+      c.fillRect(0,700,WORLD_WIDTH,13);
+      const rug=c.createRadialGradient(800,810,80,800,810,760);
+      rug.addColorStop(0,"#253d61");
+      rug.addColorStop(.72,"#172d4d");
+      rug.addColorStop(1,"#0e2039");
+      c.fillStyle=rug;
+      c.beginPath();
+      c.ellipse(800,820,770,172,0,0,Math.PI*2);
+      c.fill();
+      c.strokeStyle="#b99a5e";
+      c.lineWidth=7;
+      c.beginPath(); c.ellipse(800,820,744,150,0,0,Math.PI*2); c.stroke();
+      c.strokeStyle="rgba(224,199,137,.45)";
+      c.lineWidth=2;
+      c.beginPath(); c.ellipse(800,820,715,128,0,0,Math.PI*2); c.stroke();
+      for(let i=0;i<44;i++){
+        const a=i*Math.PI*2/44;
+        const x=800+730*Math.cos(a), y=820+143*Math.sin(a);
+        c.fillStyle="#c5a66a";
+        c.beginPath(); c.arc(x,y,3.1,0,Math.PI*2); c.fill();
+      }
+    }
+
+    function drawSofa(c,x,y,w) {
+      const wood=c.createLinearGradient(x,y,x,y+100);
+      wood.addColorStop(0,"#986139"); wood.addColorStop(1,"#4d2e20");
+      fillRounded(c,x+18,y+65,w-36,56,15,wood,"#3d281e",5);
+      c.fillStyle="#513322";
+      c.fillRect(x+34,y+105,17,52); c.fillRect(x+w-51,y+105,17,52);
+      const back=c.createLinearGradient(x,y,x,y+92);
+      back.addColorStop(0,"#9a5c42"); back.addColorStop(.45,"#713c30"); back.addColorStop(1,"#48251f");
+      fillRounded(c,x,y,w,88,22,back,"#43251e",6);
+      c.fillStyle="rgba(230,185,132,.25)";
+      c.fillRect(x+18,y+16,w-36,4);
+      for(let i=0;i<3;i++){
+        const cx=x+12+i*(w-24)/3;
+        fillRounded(c,cx,y+50,(w-34)/3,52,10,"#a36a50","#5d3327",3);
+        c.fillStyle="rgba(255,218,174,.22)";
+        c.fillRect(cx+12,y+58,(w-58)/3,3);
+      }
+      fillRounded(c,x+10,y+78,w-20,37,9,"#774633","#492a21",3);
+      c.fillStyle="#c39a60";
+      c.fillRect(x+4,y+112,w-8,5);
+      c.fillStyle="#d2b077";
+      c.fillRect(x+20,y+125,9,16); c.fillRect(x+w-29,y+125,9,16);
+    }
+
+    function drawArmchair(c,x,y) {
+      const g=c.createLinearGradient(x,y,x+150,y+100);
+      g.addColorStop(0,"#9b654d"); g.addColorStop(1,"#4b2924");
+      fillRounded(c,x+9,y+40,132,72,15,g,"#45251f",5);
+      fillRounded(c,x,y,150,94,22,g,"#492820",6);
+      fillRounded(c,x+18,y+48,114,40,10,"#86523e","#583127",3);
+      c.fillStyle="#553324";
+      c.fillRect(x+20,y+96,15,47); c.fillRect(x+115,y+96,15,47);
+      c.fillStyle="#c69e64";
+      c.fillRect(x+9,y+106,132,5);
+    }
+
+    function drawCoffeeTable(c,x,y,w) {
+      const wood=c.createLinearGradient(x,y,x,y+95);
+      wood.addColorStop(0,"#a87947"); wood.addColorStop(.2,"#684126"); wood.addColorStop(1,"#39251b");
+      c.fillStyle="#39251d";
+      c.fillRect(x+24,y+23,14,93); c.fillRect(x+w-38,y+23,14,93);
+      fillRounded(c,x,y,w,25,7,wood,"#3b261b",4);
+      c.fillStyle="rgba(245,206,145,.3)";
+      c.fillRect(x+14,y+5,w-28,3);
+      c.fillStyle="#ba9258";
+      c.fillRect(x+4,y+22,w-8,5);
+      // A closed folder and a small brass desk ornament.
+      fillRounded(c,x+w*.24,y-7,74,9,2,"#513c2c","#c09a61",1);
+      c.fillStyle="#c6a56b";
+      c.beginPath(); c.arc(x+w*.72,y-3,7,0,Math.PI*2); c.fill();
+    }
+
+    function drawResoluteDesk(c) {
+      const x=715,y=566,w=350,h=95;
+      const wood=c.createLinearGradient(x,y,x,y+170);
+      wood.addColorStop(0,"#a57943"); wood.addColorStop(.16,"#75482a"); wood.addColorStop(.65,"#4e2f20"); wood.addColorStop(1,"#2f211b");
+      c.fillStyle="#3c281c";
+      c.fillRect(x+30,y+70,32,145); c.fillRect(x+w-62,y+70,32,145);
+      fillRounded(c,x+3,y+26,w-6,126,6,wood,"#3c281b",5);
+      c.fillStyle="#bb9252";
+      c.fillRect(x,y+20,w,14);
+      c.fillStyle="#e0bd79";
+      c.fillRect(x+8,y+22,w-16,4);
+      for(let i=0;i<4;i++){
+        const dx=x+25+i*78;
+        fillRounded(c,dx,y+87,56,42,3,"#543722","#bd9558",2);
+        c.fillStyle="#d3b06c";
+        c.beginPath(); c.arc(dx+28,y+108,4,0,Math.PI*2); c.fill();
+      }
+      c.fillStyle="#38261d";
+      c.fillRect(x+18,y+153,w-36,12);
+      // Brass nameplate, papers and a lamp on the desk top.
+      fillRounded(c,x+140,y+8,76,12,2,"#b28c50","#e4c783",1);
+      c.fillStyle="#e8d7b5";
+      c.fillRect(x+70,y+4,55,13);
+      c.fillStyle="#9b7542";
+      c.fillRect(x+79,y+7,36,2);
+      c.fillStyle="#d7b56e";
+      c.beginPath(); c.arc(x+285,y+8,13,0,Math.PI*2); c.fill();
+      c.fillStyle="#6f4d2d";
+      c.fillRect(x+280,y-13,10,22);
+    }
+
+    function drawSideTable(c,x,y) {
+      const wood=c.createLinearGradient(x,y,x,y+65);
+      wood.addColorStop(0,"#986b3e"); wood.addColorStop(1,"#4b2f20");
+      c.fillStyle="#4a2d1e";
+      c.fillRect(x+13,y+11,10,65); c.fillRect(x+70,y+11,10,65);
+      fillRounded(c,x,y,94,15,4,wood,"#3e281b",3);
+      c.fillStyle="#c5a36a";
+      c.fillRect(x+7,y+12,80,3);
+      c.fillStyle="#a8875e";
+      c.beginPath(); c.arc(x+47,y-3,8,0,Math.PI*2); c.fill();
+    }
+
+    function drawArenaFurniture() {
+      const c=gameCtx;
+      drawSofa(c,95,570,370);
+      drawSofa(c,1135,570,370);
+      drawArmchair(c,495,600);
+      drawArmchair(c,955,600);
+      drawResoluteDesk(c);
+      drawCoffeeTable(c,650,710,300);
+      drawSideTable(c,18,700);
+      drawSideTable(c,1488,700);
+      // Plants and small brass details complete the room without blocking movement.
+      for(const x of [300,1300]){
+        c.fillStyle="#8a5a32";
+        c.beginPath(); c.moveTo(x-28,654); c.lineTo(x+28,654); c.lineTo(x+20,704); c.lineTo(x-20,704); c.closePath(); c.fill();
+        for(let i=0;i<7;i++){
+          c.strokeStyle=i%2?"#36583d":"#547347";
+          c.lineWidth=8;
+          c.beginPath();
+          c.moveTo(x,660);
+          c.quadraticCurveTo(x+(i-3)*18,620-i*7,x+(i-3)*24,570-i*4);
+          c.stroke();
+        }
+      }
+    }
+
+    function drawShadow(c,x,y,w) {
+      c.fillStyle="rgba(5,7,11,.32)";
+      c.beginPath(); c.ellipse(x,y,w*.48,12,0,0,Math.PI*2); c.fill();
+    }
+
+    function drawHair(c,look) {
+      const hair=look.hair || "#4b4036";
+      const dark=look.hairDark || "#231f1d";
+      c.fillStyle=dark;
+      c.beginPath();
+      if(look.hairStyle==="bald"){
+        c.ellipse(-3,-174,27,19,0,Math.PI,Math.PI*2);
+      } else if(look.hairStyle==="long"){
+        c.moveTo(-27,-184); c.quadraticCurveTo(-37,-204,-8,-208);
+        c.quadraticCurveTo(20,-212,29,-184); c.lineTo(31,-139);
+        c.quadraticCurveTo(10,-128,-23,-143); c.closePath();
+      } else if(look.hairStyle==="curly"){
+        c.ellipse(-1,-183,34,25,0,Math.PI,Math.PI*2);
+        for(let i=0;i<8;i++){ c.beginPath(); c.arc(-25+i*7,-197+(i%2)*4,8,0,Math.PI*2); c.fill(); }
+      } else {
+        c.beginPath();
+        if(look.hairStyle==="receding"){
+          c.moveTo(-29,-171); c.quadraticCurveTo(-38,-205,-9,-207);
+          c.quadraticCurveTo(5,-210,13,-198); c.quadraticCurveTo(27,-197,30,-174);
+          c.quadraticCurveTo(13,-185,2,-181); c.quadraticCurveTo(-12,-187,-29,-171);
+        } else if(look.hairStyle==="swept"){
+          c.moveTo(-29,-170); c.quadraticCurveTo(-37,-207,-4,-209);
+          c.quadraticCurveTo(19,-211,30,-182); c.quadraticCurveTo(12,-196,-8,-187);
+          c.quadraticCurveTo(-19,-179,-29,-170);
+        } else if(look.hairStyle==="side"){
+          c.moveTo(-29,-171); c.quadraticCurveTo(-35,-207,0,-207);
+          c.quadraticCurveTo(29,-207,30,-178); c.quadraticCurveTo(10,-189,-5,-184);
+          c.quadraticCurveTo(-18,-181,-29,-171);
+        } else {
+          c.moveTo(-29,-171); c.quadraticCurveTo(-35,-207,-4,-208);
+          c.quadraticCurveTo(27,-208,30,-178); c.quadraticCurveTo(8,-188,-5,-181);
+          c.quadraticCurveTo(-17,-177,-29,-171);
+        }
+        c.closePath();
+      }
+      c.fill();
+      c.fillStyle=hair;
+      if(look.hairStyle!=="bald"){
+        c.beginPath();
+        c.moveTo(-25,-180);
+        c.quadraticCurveTo(-25,-200,-6,-202);
+        c.quadraticCurveTo(12,-204,23,-186);
+        c.quadraticCurveTo(6,-195,-7,-188);
+        c.quadraticCurveTo(-18,-183,-25,-180);
+        c.closePath();
+        c.fill();
+      } else {
+        c.strokeStyle="rgba(255,255,255,.18)";
+        c.lineWidth=3;
+        c.beginPath(); c.arc(-3,-177,22,Math.PI,Math.PI*1.8); c.stroke();
+      }
+    }
+
+    function drawFace(c,look) {
+      const skin=look.skin || "#e5c2a2";
+      const shade=look.shade || "#bd8b6d";
+      const face=c.createLinearGradient(-24,-193,34,-138);
+      face.addColorStop(0,"#f5dbc0");
+      face.addColorStop(.38,skin);
+      face.addColorStop(1,shade);
+      c.fillStyle=face;
+      c.beginPath();
+      c.moveTo(-25,-186);
+      c.quadraticCurveTo(-12,-201,10,-196);
+      c.quadraticCurveTo(27,-191,27,-174);
+      c.lineTo(34,-161);
+      c.lineTo(25,-155);
+      c.quadraticCurveTo(24,-141,10,-136);
+      c.quadraticCurveTo(-10,-132,-23,-148);
+      c.quadraticCurveTo(-31,-161,-25,-186);
+      c.closePath();
+      c.fill();
+      c.strokeStyle="rgba(94,59,45,.42)";
+      c.lineWidth=2;
+      c.stroke();
+
+      // Ear and cheek contour.
+      c.fillStyle=shade;
+      c.beginPath(); c.ellipse(-24,-163,8,12,-.12,0,Math.PI*2); c.fill();
+      c.fillStyle=skin;
+      c.beginPath(); c.ellipse(-23,-164,4,7,0,0,Math.PI*2); c.fill();
+
+      // Eye, brow, nose, mouth and chin are drawn in profile.
+      c.strokeStyle="#544139";
+      c.lineWidth=3.2;
+      c.beginPath();
+      c.moveTo(9,-177); c.quadraticCurveTo(18,-183,26,-177);
+      c.stroke();
+      c.fillStyle="#f4eadf";
+      c.beginPath(); c.ellipse(18,-175,5,2.5,0,0,Math.PI*2); c.fill();
+      c.fillStyle="#3a302b";
+      c.beginPath(); c.arc(20,-175,2.1,0,Math.PI*2); c.fill();
+      c.strokeStyle="rgba(102,66,52,.78)";
+      c.lineWidth=2.2;
+      c.beginPath();
+      c.moveTo(27,-174); c.quadraticCurveTo(32,-163,35,-160);
+      c.quadraticCurveTo(29,-156,24,-158);
+      c.stroke();
+      c.strokeStyle="#835c4c";
+      c.lineWidth=2;
+      c.beginPath(); c.moveTo(22,-150); c.quadraticCurveTo(28,-149,30,-151); c.stroke();
+      c.strokeStyle="rgba(111,66,53,.55)";
+      c.beginPath(); c.moveTo(9,-139); c.quadraticCurveTo(17,-135,23,-140); c.stroke();
+
+      if(look.age>.7){
+        c.strokeStyle="rgba(119,77,60,.35)";
+        c.lineWidth=1.3;
+        c.beginPath(); c.moveTo(10,-169); c.lineTo(22,-167); c.stroke();
+        c.beginPath(); c.moveTo(-7,-148); c.quadraticCurveTo(2,-145,9,-147); c.stroke();
+      }
+      if(look.facial==="moustache" || look.facial==="beard"){
+        c.fillStyle=look.hairDark || "#332b26";
+        c.beginPath();
+        c.moveTo(15,-151); c.quadraticCurveTo(25,-156,32,-151);
+        c.quadraticCurveTo(28,-145,19,-146); c.closePath(); c.fill();
+        if(look.facial==="beard"){
+          c.beginPath();
+          c.moveTo(9,-145); c.quadraticCurveTo(21,-137,29,-149);
+          c.quadraticCurveTo(28,-132,13,-132); c.closePath(); c.fill();
+        }
+      }
+    }
+
+    function drawFighter(entity, selected) {
+      const c=gameCtx;
+      const look=getAppearance(selected);
+      const moving=Math.abs(entity.vx)>15 && entity.grounded;
+      const walk=Math.sin(entity.walkTime*10);
+      const bob=moving?Math.abs(walk)*3:0;
+      const attackProgress=entity.attackTimer>0?1-entity.attackTimer/.34:0;
+      const attackReach=entity.attackTimer>0?Math.sin(Math.min(1,attackProgress)*Math.PI)*66:0;
+      drawShadow(c,entity.x+entity.width/2,FLOOR_Y+4,entity.width*1.3);
+
+      c.save();
+      c.translate(entity.x+entity.width/2,entity.y+entity.height-bob);
+      c.scale(entity.facing,1);
+
+      // Legs and polished shoes.
+      const stride=moving?walk*13:0;
+      c.lineCap="round";
+      c.lineJoin="round";
+      c.strokeStyle="#171a20";
+      c.lineWidth=21;
+      c.beginPath(); c.moveTo(-13,-78); c.lineTo(-16+stride,-35); c.stroke();
+      c.beginPath(); c.moveTo(13,-78); c.lineTo(16-stride,-35); c.stroke();
+      c.strokeStyle=look.suit;
+      c.lineWidth=16;
+      c.beginPath(); c.moveTo(-13,-77); c.lineTo(-16+stride,-35); c.stroke();
+      c.beginPath(); c.moveTo(13,-77); c.lineTo(16-stride,-35); c.stroke();
+      c.fillStyle="#17191d";
+      c.beginPath(); c.ellipse(-19+stride,-24,19,8,-.08,0,Math.PI*2); c.fill();
+      c.beginPath(); c.ellipse(19-stride,-24,19,8,-.08,0,Math.PI*2); c.fill();
+      c.fillStyle="rgba(255,255,255,.17)";
+      c.fillRect(-27+stride,-27,16,2); c.fillRect(11-stride,-27,16,2);
+
+      // Shirt, jacket torso and shoulders.
+      const jacket=c.createLinearGradient(-35,-145,34,-70);
+      jacket.addColorStop(0,look.suitLight);
+      jacket.addColorStop(.45,look.suit);
+      jacket.addColorStop(1,"#111820");
+      c.fillStyle=jacket;
+      c.beginPath();
+      c.moveTo(-25,-147); c.quadraticCurveTo(-39,-143,-39,-126);
+      c.lineTo(-30,-77); c.quadraticCurveTo(0,-68,31,-78);
+      c.lineTo(38,-126); c.quadraticCurveTo(35,-145,23,-147);
+      c.lineTo(10,-154); c.lineTo(-12,-154); c.closePath();
+      c.fill();
+      c.fillStyle="#f0e8dc";
+      c.beginPath(); c.moveTo(-12,-151); c.lineTo(0,-130); c.lineTo(13,-151); c.lineTo(8,-158); c.lineTo(-8,-158); c.closePath(); c.fill();
+      c.fillStyle=look.tie;
+      c.beginPath(); c.moveTo(-4,-148); c.lineTo(4,-148); c.lineTo(8,-130); c.lineTo(1,-119); c.lineTo(-7,-130); c.closePath(); c.fill();
+      c.fillStyle="rgba(255,255,255,.28)";
+      c.beginPath(); c.moveTo(-28,-137); c.lineTo(-10,-147); c.lineTo(-3,-126); c.lineTo(-16,-114); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(27,-137); c.lineTo(10,-147); c.lineTo(4,-126); c.lineTo(18,-114); c.closePath(); c.fill();
+      c.strokeStyle="rgba(230,230,230,.2)";
+      c.lineWidth=2;
+      c.beginPath(); c.moveTo(-16,-111); c.lineTo(-16,-82); c.stroke();
+      c.beginPath(); c.moveTo(17,-111); c.lineTo(17,-82); c.stroke();
+
+      // Rear arm held in a compact boxing guard.
+      c.strokeStyle=look.suit;
+      c.lineWidth=17;
+      c.beginPath(); c.moveTo(-28,-137); c.quadraticCurveTo(-47,-122,-34,-103); c.stroke();
+      c.strokeStyle=look.suitLight;
+      c.lineWidth=12;
+      c.beginPath(); c.moveTo(-34,-104); c.lineTo(-17,-116); c.stroke();
+      c.fillStyle=look.skin;
+      c.beginPath(); c.arc(-13,-119,10,0,Math.PI*2); c.fill();
+
+      // Lead arm extends during the mouse-click punch.
+      c.strokeStyle=look.suit;
+      c.lineWidth=19;
+      c.beginPath();
+      c.moveTo(27,-138);
+      if(entity.attackTimer>0){
+        c.lineTo(41+attackReach*.65,-126);
+        c.lineTo(48+attackReach,-126);
+      } else {
+        c.quadraticCurveTo(43,-119,30,-105);
+        c.lineTo(15,-112);
+      }
+      c.stroke();
+      c.strokeStyle=look.suitLight;
+      c.lineWidth=11;
+      c.beginPath();
+      if(entity.attackTimer>0){
+        c.moveTo(31,-136); c.lineTo(43+attackReach,-127);
+      } else {
+        c.moveTo(26,-112); c.lineTo(15,-118);
+      }
+      c.stroke();
+      c.fillStyle=look.skin;
+      if(entity.attackTimer>0){
+        c.beginPath(); c.arc(52+attackReach,-126,12,0,Math.PI*2); c.fill();
+        c.fillStyle=look.shade;
+        c.fillRect(48+attackReach,-132,13,3);
+      } else {
+        c.beginPath(); c.arc(12,-120,11,0,Math.PI*2); c.fill();
+      }
+
+      // Neck, face and hair sit above the jacket.
+      c.fillStyle=look.shade;
+      fillRounded(c,-10,-164,24,24,6,look.shade);
+      drawFace(c,look);
+      drawHair(c,look);
+
+      // Fine tailoring details and subtle lapel pin.
+      c.fillStyle="#c6a76b";
+      c.beginPath(); c.arc(-21,-131,3,0,Math.PI*2); c.fill();
+      c.strokeStyle="rgba(255,255,255,.14)";
+      c.lineWidth=1.4;
+      c.beginPath(); c.moveTo(-31,-91); c.lineTo(29,-91); c.stroke();
+
+      if(entity.hitTimer>0){
+        c.fillStyle="rgba(255,240,220,.4)";
+        c.beginPath(); c.ellipse(0,-103,45,87,0,0,Math.PI*2); c.fill();
+      }
+      c.restore();
     }
 
     function drawArena() {
-      const c = gameCtx;
-      c.imageSmoothingEnabled = false;
-      if (arenaBackgroundReady && arenaBackground.complete) {
-        c.drawImage(arenaBackground, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-      } else {
-        drawFallbackOvalOffice();
-      }
+      const c=gameCtx;
+      c.setTransform(1,0,0,1,0,0);
+      c.clearRect(0,0,WORLD_WIDTH,WORLD_HEIGHT);
+      drawOvalOfficeBackground();
+      drawArenaFurniture();
 
-      // Tiny floor pixels add depth without obscuring the room or furniture.
-      c.fillStyle = "rgba(13, 25, 48, .10)";
-      c.fillRect(0, FLOOR_Y + 2, WORLD_WIDTH, WORLD_HEIGHT - FLOOR_Y);
+      // The front edge of the rug adds depth while preserving the side-on view.
+      c.fillStyle="rgba(9,19,34,.17)";
+      c.fillRect(0,FLOOR_Y+5,WORLD_WIDTH,WORLD_HEIGHT-FLOOR_Y);
+      drawFighter(game.bot,botSelectedId);
+      drawFighter(game.player,playerSelectedId);
 
-      drawPixelDummy(game.bot, {
-        outline: "#152333", main: "#345d7b", light: "#6d9ab2"
-      }, false);
-      drawPixelDummy(game.player, {
-        outline: "#331019", main: "#a81b2d", light: "#e34a55"
-      }, true);
+      // Soft contact shadows and floor glints.
+      c.strokeStyle="rgba(221,190,130,.18)";
+      c.lineWidth=2;
+      c.beginPath(); c.moveTo(0,FLOOR_Y+8); c.lineTo(WORLD_WIDTH,FLOOR_Y+8); c.stroke();
     }
 
-    function updateEntity(entity, axis, dt, isBot = false) {
-      const oldBottom = entity.y + entity.height;
-      entity.x += axis * 180 * dt;
-      if (isBot) {
-        entity.x += entity.vx * dt;
-        entity.vx *= Math.max(0, 1 - 7 * dt);
-        entity.flashTimer = Math.max(0, entity.flashTimer - dt);
+    function resetFight() {
+      game.player=makeEntity(260,playerSelectedId,1);
+      game.bot=makeEntity(1248,botSelectedId,-1);
+      game.keys.left=false;
+      game.keys.right=false;
+      game.jumpQueued=false;
+    }
+
+    function updateEntity(entity,dt,isPlayer) {
+      const oldBottom=entity.y+entity.height;
+      if(isPlayer){
+        const axis=(game.keys.right?1:0)-(game.keys.left?1:0);
+        entity.vx=axis*MOVE_SPEED;
+        if(axis) entity.facing=axis;
+      } else {
+        entity.vx*=Math.max(0,1-7*dt);
       }
-      entity.x = Math.max(0, Math.min(WORLD_WIDTH - entity.width, entity.x));
+      entity.x+=entity.vx*dt;
+      entity.x=Math.max(22,Math.min(WORLD_WIDTH-entity.width-22,entity.x));
 
-      entity.vy += 900 * dt;
-      entity.y += entity.vy * dt;
-      entity.grounded = false;
+      entity.vy+=GRAVITY*dt;
+      entity.y+=entity.vy*dt;
+      entity.grounded=false;
 
-      if (entity.vy >= 0) {
-        const newBottom = entity.y + entity.height;
-        for (const platform of arenaPlatforms) {
-          const overlaps = entity.x + entity.width > platform.x &&
-            entity.x < platform.x + platform.width;
-          if (overlaps && oldBottom <= platform.y + 1 && newBottom >= platform.y) {
-            entity.y = platform.y - entity.height;
-            entity.vy = 0;
-            entity.grounded = true;
-            break;
+      if(entity.vy>=0){
+        const newBottom=entity.y+entity.height;
+        let landing=null;
+        for(const platform of arenaPlatforms){
+          const overlaps=entity.x+entity.width>platform.x+5 && entity.x<platform.x+platform.width-5;
+          if(overlaps && oldBottom<=platform.y+5 && newBottom>=platform.y){
+            if(!landing || platform.y<landing.y) landing=platform;
           }
         }
+        if(landing){
+          entity.y=landing.y-entity.height;
+          entity.vy=0;
+          entity.grounded=true;
+        }
       }
-
-      if (entity.y + entity.height >= FLOOR_Y && entity.vy >= 0) {
-        entity.y = FLOOR_Y - entity.height;
-        entity.vy = 0;
-        entity.grounded = true;
-      }
+      entity.attackTimer=Math.max(0,entity.attackTimer-dt);
+      entity.hitTimer=Math.max(0,entity.hitTimer-dt);
+      if(Math.abs(entity.vx)>15 && entity.grounded) entity.walkTime+=dt;
+      else entity.walkTime*=Math.max(0,1-5*dt);
     }
 
     function updateArena(dt) {
-      const axis = (game.keys.right ? 1 : 0) - (game.keys.left ? 1 : 0);
-      if (axis) game.player.facing = axis;
-      if (game.jumpQueued && game.player.grounded) {
-        game.player.vy = -475;
-        game.player.grounded = false;
+      if(game.jumpQueued && game.player.grounded){
+        game.player.vy=JUMP_SPEED;
+        game.player.grounded=false;
       }
-      game.jumpQueued = false;
-
-      game.player.attackTimer = Math.max(0, game.player.attackTimer - dt);
-      updateEntity(game.player, axis, dt, false);
-      updateEntity(game.bot, 0, dt, true);
+      game.jumpQueued=false;
+      updateEntity(game.player,dt,true);
+      updateEntity(game.bot,dt,false);
     }
 
     function gameLoop(time) {
-      if (arenaScreen.hidden) {
-        game.frameId = 0;
+      if(arenaScreen.hidden){
+        game.frameId=0;
         return;
       }
-      const dt = game.lastFrameTime
-        ? Math.min((time - game.lastFrameTime) / 1000, 0.035)
-        : 1 / 60;
-      game.lastFrameTime = time;
-
-      if (pauseOverlay.hidden) updateArena(dt);
+      const dt=game.lastFrameTime ? Math.min((time-game.lastFrameTime)/1000,.033) : 1/60;
+      game.lastFrameTime=time;
+      if(pauseOverlay.hidden) updateArena(dt);
       drawArena();
-      game.frameId = requestAnimationFrame(gameLoop);
+      game.frameId=requestAnimationFrame(gameLoop);
     }
 
     function startArenaLoop() {
-      if (!game.frameId) {
-        game.lastFrameTime = 0;
-        game.frameId = requestAnimationFrame(gameLoop);
+      if(!game.frameId){
+        game.lastFrameTime=0;
+        game.frameId=requestAnimationFrame(gameLoop);
       }
+    }
+
+    function stopArenaLoop() {
+      if(game.frameId) cancelAnimationFrame(game.frameId);
+      game.frameId=0;
+      game.lastFrameTime=0;
     }
 
     function attackWithMouse() {
-      if (arenaScreen.hidden || !pauseOverlay.hidden) return;
-      game.player.attackTimer = 0.18;
-      const playerCenter = game.player.x + game.player.width / 2;
-      const botCenter = game.bot.x + game.bot.width / 2;
-      const horizontalDistance = botCenter - playerCenter;
-      const sameDirection = Math.sign(horizontalDistance) === game.player.facing;
-      const verticalDistance = Math.abs(game.player.y - game.bot.y);
-      if (sameDirection && Math.abs(horizontalDistance) < 58 && verticalDistance < 34) {
-        game.bot.vx = game.player.facing * 220;
-        game.bot.vy = -210;
-        game.bot.grounded = false;
-        game.bot.flashTimer = 0.18;
+      if(arenaScreen.hidden || !pauseOverlay.hidden || !game.player) return;
+      const p=game.player, b=game.bot;
+      if(p.attackTimer>0.08) return;
+      p.attackTimer=.34;
+      p.attackHit=false;
+      const dx=(b.x+b.width/2)-(p.x+p.width/2);
+      const vertical=Math.abs((b.y+b.height*.55)-(p.y+p.height*.55));
+      if(Math.sign(dx)===p.facing && Math.abs(dx)<156 && vertical<105){
+        b.vx=p.facing*520;
+        b.vy=-265;
+        b.grounded=false;
+        b.hitTimer=.22;
+        p.attackHit=true;
       }
     }
 
-    gameCanvas.addEventListener("mousedown", (event) => {
-      if (event.button === 0) {
-        event.preventDefault();
-        attackWithMouse();
-      }
+    gameCanvas.addEventListener("pointerdown",(event)=>{
+      if(event.button!==0) return;
+      event.preventDefault();
+      attackWithMouse();
     });
-
-    gameCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
+    gameCanvas.addEventListener("contextmenu",(event)=>event.preventDefault());
 
     function clearGameKeys() {
-      game.keys.left = false;
-      game.keys.right = false;
-      game.jumpQueued = false;
+      game.keys.left=false;
+      game.keys.right=false;
+      game.jumpQueued=false;
     }
 
     function setPaused(paused) {
-      pauseOverlay.hidden = !paused;
-      arenaScreen.classList.toggle("is-paused", paused);
-      if (paused) clearGameKeys();
-      arenaScreen.focus();
+      pauseOverlay.hidden=!paused;
+      arenaScreen.classList.toggle("is-paused",paused);
+      if(paused) clearGameKeys();
+      arenaScreen.focus({preventScroll:true});
     }
 
     function setSelectionPaused(paused) {
-      selectionPauseOverlay.hidden = !paused;
-      characterSelectScreen.focus();
+      selectionPauseOverlay.hidden=!paused;
+      characterSelectScreen.focus({preventScroll:true});
     }
 
     function updateSelection(side) {
-      const selectedId = side === "player" ? playerSelectedId : botSelectedId;
-      const grid = side === "player" ? playerCharacterGrid : botCharacterGrid;
-      const selectedName = side === "player" ? playerSelectedName : botSelectedName;
-      const fighter = fighters.find((item) => item.id === selectedId);
-      selectedName.textContent = fighter ? fighter.name : "";
-
-      grid.querySelectorAll(".character-card").forEach((card) => {
-        const isSelected = card.dataset.characterId === selectedId;
-        card.classList.toggle("is-selected", isSelected);
-        card.setAttribute("aria-pressed", String(isSelected));
+      const selectedId=side==="player"?playerSelectedId:botSelectedId;
+      const grid=side==="player"?playerCharacterGrid:botCharacterGrid;
+      const selectedName=side==="player"?playerSelectedName:botSelectedName;
+      const fighter=fighters.find((item)=>item.id===selectedId);
+      selectedName.textContent=fighter?fighter.name:"";
+      grid.querySelectorAll(".character-card").forEach((card)=>{
+        const selected=card.dataset.characterId===selectedId;
+        card.classList.toggle("is-selected",selected);
+        card.setAttribute("aria-pressed",String(selected));
       });
     }
 
-    function createFighterCards(grid, side) {
-      fighters.forEach((fighter) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "character-card";
-        card.dataset.characterId = fighter.id;
-        card.setAttribute("aria-label", fighter.name);
-
-        const image = document.createElement("img");
-        image.src = fileUrl(fighter.file);
-        image.alt = fighter.name;
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.referrerPolicy = "no-referrer";
-
+    function createFighterCards(grid,side) {
+      fighters.forEach((fighter)=>{
+        const card=document.createElement("button");
+        card.type="button";
+        card.className="character-card";
+        card.dataset.characterId=fighter.id;
+        card.setAttribute("aria-label",fighter.name);
+        const image=document.createElement("img");
+        image.src=fileUrl(fighter.file);
+        image.alt=fighter.name;
+        image.loading="lazy";
+        image.decoding="async";
+        image.referrerPolicy="no-referrer";
         card.appendChild(image);
-        card.addEventListener("click", () => {
-          if (side === "player") playerSelectedId = fighter.id;
-          else botSelectedId = fighter.id;
+        card.addEventListener("click",()=>{
+          if(side==="player") playerSelectedId=fighter.id;
+          else botSelectedId=fighter.id;
           updateSelection(side);
         });
-
         grid.appendChild(card);
       });
       updateSelection(side);
     }
 
     function makeMouseOnly(button) {
-      button.tabIndex = -1;
-      button.addEventListener("mousedown", (event) => event.preventDefault());
-      button.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+      button.tabIndex=-1;
+      button.addEventListener("mousedown",(event)=>event.preventDefault());
+      button.addEventListener("keydown",(event)=>{
+        if(event.key==="Enter" || event.key===" " || event.key==="Spacebar"){
           event.preventDefault();
           event.stopPropagation();
         }
       });
-      button.addEventListener("keyup", (event) => {
-        if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+      button.addEventListener("keyup",(event)=>{
+        if(event.key==="Enter" || event.key===" " || event.key==="Spacebar"){
           event.preventDefault();
           event.stopPropagation();
         }
       });
     }
 
-    [resumeButton, exitMenuButton, returnToSelectionButton, exitSelectionMenuButton]
-      .forEach(makeMouseOnly);
+    [resumeButton,exitMenuButton,returnToSelectionButton,exitSelectionMenuButton].forEach(makeMouseOnly);
+    createFighterCards(playerCharacterGrid,"player");
+    createFighterCards(botCharacterGrid,"bot");
 
-    createFighterCards(playerCharacterGrid, "player");
-    createFighterCards(botCharacterGrid, "bot");
-
-    playButton.addEventListener("click", () => {
+    playButton.addEventListener("click",()=>{
       menuScreen.classList.add("is-hidden");
-      characterSelectScreen.hidden = false;
+      characterSelectScreen.hidden=false;
       setSelectionPaused(false);
     });
 
-    startFightButton.addEventListener("click", () => {
-      characterSelectScreen.hidden = true;
+    startFightButton.addEventListener("click",()=>{
+      characterSelectScreen.hidden=true;
       setSelectionPaused(false);
-      arenaScreen.hidden = false;
+      resetFight();
+      arenaScreen.hidden=false;
       setPaused(false);
-      arenaScreen.focus();
+      arenaScreen.focus({preventScroll:true});
       startArenaLoop();
     });
 
-    returnToSelectionButton.addEventListener("click", () => setSelectionPaused(false));
+    returnToSelectionButton.addEventListener("click",()=>setSelectionPaused(false));
 
-    exitSelectionMenuButton.addEventListener("click", () => {
+    exitSelectionMenuButton.addEventListener("click",()=>{
       setSelectionPaused(false);
-      characterSelectScreen.hidden = true;
+      characterSelectScreen.hidden=true;
       menuScreen.classList.remove("is-hidden");
     });
 
-    resumeButton.addEventListener("click", () => setPaused(false));
+    resumeButton.addEventListener("click",()=>setPaused(false));
 
-    exitMenuButton.addEventListener("click", () => {
+    exitMenuButton.addEventListener("click",()=>{
       setPaused(false);
-      arenaScreen.hidden = true;
+      arenaScreen.hidden=true;
+      stopArenaLoop();
       menuScreen.classList.remove("is-hidden");
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        if (!arenaScreen.hidden) {
+    function onKeyDown(event) {
+      if(event.code==="Escape"){
+        if(event.repeat) return;
+        if(!arenaScreen.hidden){
           event.preventDefault();
           setPaused(pauseOverlay.hidden);
           return;
         }
-        if (!characterSelectScreen.hidden) {
+        if(!characterSelectScreen.hidden){
           event.preventDefault();
           setSelectionPaused(selectionPauseOverlay.hidden);
         }
         return;
       }
 
-      if (arenaScreen.hidden || !pauseOverlay.hidden) return;
-      const key = event.key.toLowerCase();
-      if (key === "a") {
+      if(arenaScreen.hidden || !pauseOverlay.hidden) return;
+      // Use physical key codes, so controls work with both Latin and Cyrillic layouts.
+      if(event.code==="KeyA"){
         event.preventDefault();
-        game.keys.left = true;
-      } else if (key === "d") {
+        game.keys.left=true;
+      } else if(event.code==="KeyD"){
         event.preventDefault();
-        game.keys.right = true;
-      } else if (event.code === "Space") {
+        game.keys.right=true;
+      } else if(event.code==="Space"){
         event.preventDefault();
-        if (!event.repeat) game.jumpQueued = true;
+        if(!event.repeat) game.jumpQueued=true;
       }
+    }
+
+    function onKeyUp(event) {
+      if(event.code==="KeyA") game.keys.left=false;
+      if(event.code==="KeyD") game.keys.right=false;
+    }
+
+    window.addEventListener("keydown",onKeyDown,true);
+    window.addEventListener("keyup",onKeyUp,true);
+    window.addEventListener("blur",clearGameKeys);
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden) clearGameKeys();
     });
 
-    document.addEventListener("keyup", (event) => {
-      const key = event.key.toLowerCase();
-      if (key === "a") game.keys.left = false;
-      if (key === "d") game.keys.right = false;
-    });
-
-    window.addEventListener("blur", clearGameKeys);
-
-    portraits.forEach((portrait, index) => {
-      const progress = (index - middleIndex) / middleIndex;
-      const distanceFromCenter = Math.abs(progress);
-      const card = document.createElement("figure");
-      card.className = "portrait-card";
-
-      // Even horizontal spacing keeps every face visible. The outer cards
-      // sit above the inner cards, creating a reverse fan rather than a pile.
-      card.style.setProperty("--card-x", `${10 + index * 8}%`);
-      card.style.setProperty("--card-top", `${17 + distanceFromCenter * 6}%`);
-      card.style.setProperty("--angle", `${progress * 5.5}deg`);
-      card.style.zIndex = String(20 + Math.round(distanceFromCenter * 20));
-
-      const image = document.createElement("img");
-      image.src = fileUrl(portrait.file);
-      image.alt = portrait.name;
-      image.loading = "eager";
-      image.decoding = "async";
-      image.referrerPolicy = "no-referrer";
-
+    portraits.forEach((portrait,index)=>{
+      const progress=(index-middleIndex)/middleIndex;
+      const distance=Math.abs(progress);
+      const card=document.createElement("figure");
+      card.className="portrait-card";
+      card.style.setProperty("--card-x",(10+index*8)+"%");
+      card.style.setProperty("--card-top",(17+distance*6)+"%");
+      card.style.setProperty("--angle",(progress*5.5)+"deg");
+      card.style.zIndex=String(20+Math.round(distance*20));
+      const image=document.createElement("img");
+      image.src=fileUrl(portrait.file);
+      image.alt=portrait.name;
+      image.loading="eager";
+      image.decoding="async";
+      image.referrerPolicy="no-referrer";
       card.appendChild(image);
       fan.appendChild(card);
     });
+
+    resetFight();
   </script>
 </body>
 </html>
