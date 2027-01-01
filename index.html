@@ -1014,24 +1014,7 @@
     // No separate foreground furniture is drawn over the fighters.
     function drawArenaFurniture() {}
 
-    function drawShadow(c,x,y,w,alpha) {
-      c.fillStyle="rgba(5,7,11,"+(alpha == null ? 0.32 : alpha)+")";
-      c.beginPath();
-      c.ellipse(x,y,w*.48,Math.max(5,w*.12),0,0,Math.PI*2);
-      c.fill();
-    }
-
-    function shadowSurfaceFor(entity) {
-      const footY=entity.y+entity.height;
-      const left=entity.x+entity.width*.16;
-      const right=entity.x+entity.width*.84;
-      let surface=FLOOR_Y;
-      for(const platform of arenaPlatforms){
-        const overlaps=right>platform.x+4 && left<platform.x+platform.width-4;
-        if(overlaps && platform.y>=footY-2 && platform.y<surface) surface=platform.y;
-      }
-      return surface;
-    }
+    // Character contact shadows are intentionally omitted: shoes meet the arena floor directly.
 
     function drawHair(c,look) {
       const hair=look.hair || "#4b4036";
@@ -1161,16 +1144,13 @@
       const look=getAppearance(selected);
       const moving=Math.abs(entity.vx)>15 && entity.grounded;
       const walk=Math.sin(entity.walkTime*10);
-      const bob=moving?Math.abs(walk)*3:0;
+      const bob=moving?Math.abs(walk)*1.2:0;
       const attackProgress=entity.attackTimer>0?1-entity.attackTimer/.34:0;
       const attackReach=entity.attackTimer>0?Math.sin(Math.min(1,attackProgress)*Math.PI)*66:0;
-      const feetY=entity.y+entity.height;
-      const shadowY=shadowSurfaceFor(entity);
-      const heightAbove= Math.max(0,shadowY-feetY);
-      drawShadow(c,entity.x+entity.width/2,shadowY+4,entity.width*1.3,Math.max(.09,.34-heightAbove/950));
-
       c.save();
-      c.translate(entity.x+entity.width/2,entity.y+entity.height-bob);
+      // The vector sprite's shoe soles are 16 px above its local origin.
+      // Lower the artwork to align the soles exactly with the physics floor.
+      c.translate(entity.x+entity.width/2,entity.y+entity.height+16-bob);
       c.scale(entity.facing,1);
 
       // Legs and polished shoes.
