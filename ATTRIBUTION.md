@@ -16,4 +16,6 @@ The main-menu background uses photographs hosted by Wikimedia Commons. Images ar
 | Winston Churchill | [Churchill portrait (cropped).jpg](https://commons.wikimedia.org/wiki/File:Churchill_portrait_(cropped).jpg) | British Government photograph; public domain. |
 | Dwight D. Eisenhower | [Dwight D. Eisenhower, official photo portrait, May 29, 1959.jpg](https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg) | White House / Eisenhower Presidential Library; public domain U.S. federal government work. |
 
+| Oval Office arena background | [View of Oval Office in 2017.jpg](https://commons.wikimedia.org/wiki/File:View_of_Oval_Office_in_2017.jpg) | White House; public domain U.S. federal government work. |
+
 The Commons file pages above are the authoritative location for the current author, source and licence statements. Check each page before redistributing the game, especially if the project will be used commercially. Images are presented as a decorative historical collage and do not imply endorsement by the depicted people or their estates.
