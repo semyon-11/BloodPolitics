@@ -417,32 +417,34 @@
       overflow: hidden;
       background: #080808;
       isolation: isolate;
+      cursor: none;
     }
+
+    .arena-screen.is-paused,
+    .arena-screen.is-paused .pause-overlay { cursor: default; }
 
     .arena-screen[hidden],
     .pause-overlay[hidden] { display: none !important; }
 
-    .arena-backdrop {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background-image:
-        linear-gradient(180deg, rgba(0, 0, 0, .08) 0%, rgba(0, 0, 0, .04) 42%, rgba(0, 0, 0, .34) 100%),
-        url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/View_of_Oval_Office_in_2017.jpg/1280px-View_of_Oval_Office_in_2017.jpg");
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      transform: scale(1.015);
+    .arena-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: none;
     }
+
+    .arena-screen.is-paused .arena-canvas { cursor: default; }
 
     .arena-vignette {
       position: absolute;
-      z-index: -1;
+      z-index: 1;
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, .52), transparent 22%, transparent 72%, rgba(0, 0, 0, .56)),
-        radial-gradient(ellipse at center, transparent 34%, rgba(0, 0, 0, .34) 100%);
+        radial-gradient(ellipse at center, transparent 56%, rgba(0, 0, 0, .16) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, .06), transparent 18%, transparent 84%, rgba(0, 0, 0, .10));
     }
 
     .pause-overlay {
@@ -588,7 +590,7 @@
   </section>
 
   <section class="arena-screen" id="arenaScreen" aria-label="Арена — Овальный кабинет" tabindex="-1" hidden>
-    <div class="arena-backdrop" aria-hidden="true"></div>
+    <canvas class="arena-canvas" id="gameCanvas" width="640" height="360" aria-label="Пиксельная арена Овального кабинета"></canvas>
     <div class="arena-vignette" aria-hidden="true"></div>
 
     <div class="pause-overlay" id="pauseOverlay" hidden>
@@ -662,8 +664,273 @@
     let playerSelectedId = "putin";
     let botSelectedId = "macron";
 
+    const gameCanvas = document.getElementById("gameCanvas");
+    const gameCtx = gameCanvas.getContext("2d", { alpha: false });
+    gameCtx.imageSmoothingEnabled = false;
+
+    const WORLD_WIDTH = 640;
+    const WORLD_HEIGHT = 360;
+    const FLOOR_Y = 330;
+
+    const arenaBackground = new Image();
+    let arenaBackgroundReady = false;
+    arenaBackground.onload = () => { arenaBackgroundReady = true; };
+    arenaBackground.onerror = () => { arenaBackgroundReady = false; };
+    arenaBackground.src = "assets/oval-office-pixel.webp";
+
+    // One-way collision surfaces placed over the furniture tops in the background art.
+    const arenaPlatforms = [
+      { x: 0, y: FLOOR_Y, width: WORLD_WIDTH, kind: "floor" },
+      { x: 43, y: 168, width: 135, kind: "sofa-back" },
+      { x: 462, y: 168, width: 135, kind: "sofa-back" },
+      { x: 48, y: 211, width: 172, kind: "sofa-seat" },
+      { x: 420, y: 211, width: 172, kind: "sofa-seat" },
+      { x: 182, y: 194, width: 65, kind: "armchair" },
+      { x: 393, y: 194, width: 65, kind: "armchair" },
+      { x: 238, y: 170, width: 166, kind: "desk" },
+      { x: 37, y: 230, width: 59, kind: "side-table" },
+      { x: 544, y: 230, width: 59, kind: "side-table" },
+      { x: 258, y: 232, width: 124, kind: "coffee-table" }
+    ];
+
+    const game = {
+      keys: { left: false, right: false },
+      jumpQueued: false,
+      player: {
+        x: 120, y: FLOOR_Y - 28, width: 20, height: 28,
+        vy: 0, vx: 0, grounded: true, facing: 1, attackTimer: 0
+      },
+      bot: {
+        x: 500, y: FLOOR_Y - 28, width: 20, height: 28,
+        vy: 0, vx: 0, grounded: true, facing: -1, flashTimer: 0
+      },
+      frameId: 0,
+      lastFrameTime: 0
+    };
+
+    function drawFallbackOvalOffice() {
+      const c = gameCtx;
+      c.fillStyle = "#ddc19a";
+      c.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+      c.fillStyle = "#243e68";
+      c.fillRect(0, 158, WORLD_WIDTH, WORLD_HEIGHT - 158);
+      c.fillStyle = "#d9b76c";
+      c.fillRect(0, 150, WORLD_WIDTH, 7);
+      c.fillStyle = "#f0d8a9";
+      c.fillRect(135, 26, 370, 122);
+      c.fillStyle = "#7b3b25";
+      for (let i = 0; i < 3; i++) {
+        const x = 150 + i * 125;
+        c.fillRect(x, 36, 105, 112);
+        c.fillStyle = "#7dc1db";
+        c.fillRect(x + 5, 41, 95, 102);
+        c.fillStyle = "#fff0cf";
+        c.fillRect(x + 49, 41, 4, 102);
+        c.fillRect(x + 5, 86, 95, 4);
+        c.fillStyle = "#7b3b25";
+      }
+      c.fillStyle = "#a66d32";
+      c.fillRect(0, 12, 640, 16);
+      c.fillRect(124, 18, 18, 135);
+      c.fillRect(500, 18, 18, 135);
+      c.fillStyle = "#5b2a1b";
+      c.fillRect(240, 147, 160, 40);
+      c.fillStyle = "#9d6234";
+      c.fillRect(246, 143, 148, 7);
+      c.fillStyle = "#d8c09a";
+      c.fillRect(40, 205, 170, 47);
+      c.fillRect(430, 205, 170, 47);
+      c.fillStyle = "#67412e";
+      c.fillRect(252, 229, 136, 10);
+    }
+
+    function drawPixelDummy(entity, palette, isPlayer) {
+      const c = gameCtx;
+      const x = Math.round(entity.x);
+      const y = Math.round(entity.y);
+      const attack = isPlayer && entity.attackTimer > 0;
+
+      // Small pixel shadow keeps the test objects grounded on the furniture.
+      c.fillStyle = "rgba(0, 0, 0, .42)";
+      c.fillRect(x + 2, y + entity.height + 1, entity.width - 4, 3);
+      c.fillRect(x + 5, y + entity.height + 4, entity.width - 10, 1);
+
+      // Head and torso: deliberately abstract placeholders, not final fighters.
+      c.fillStyle = palette.outline;
+      c.fillRect(x + 3, y + 1, 14, 10);
+      c.fillRect(x + 2, y + 10, 16, 12);
+      c.fillRect(x + 4, y + 21, 5, 6);
+      c.fillRect(x + 12, y + 21, 5, 6);
+      c.fillRect(x, y + 12, 3, 8);
+      c.fillRect(x + 17, y + 12, 3, 8);
+
+      c.fillStyle = palette.main;
+      c.fillRect(x + 4, y + 2, 12, 8);
+      c.fillRect(x + 4, y + 11, 12, 9);
+      c.fillRect(x + 5, y + 22, 3, 4);
+      c.fillRect(x + 13, y + 22, 3, 4);
+      c.fillRect(x + 1, y + 13, 2, 6);
+      c.fillRect(x + 17, y + 13, 2, 6);
+
+      c.fillStyle = palette.light;
+      c.fillRect(x + 5, y + 2, 10, 2);
+      c.fillRect(x + 5, y + 11, 10, 2);
+      c.fillRect(x + 5, y + 16, 3, 2);
+
+      c.fillStyle = "#f2d8ad";
+      c.fillRect(x + 6, y + 5, 2, 2);
+      c.fillRect(x + 12, y + 5, 2, 2);
+
+      if (attack) {
+        const armY = y + 14;
+        const armStart = entity.facing > 0 ? x + 16 : x - 2;
+        const armEnd = entity.facing > 0 ? x + 26 : x - 10;
+        c.fillStyle = palette.outline;
+        c.fillRect(armStart, armY, 11, 5);
+        c.fillStyle = palette.light;
+        c.fillRect(armEnd, armY + 1, 5, 3);
+        c.fillStyle = "#f6d58b";
+        c.fillRect(entity.facing > 0 ? x + 25 : x - 13, armY - 3, 3, 2);
+        c.fillRect(entity.facing > 0 ? x + 27 : x - 14, armY + 5, 3, 2);
+      } else {
+        c.fillStyle = palette.outline;
+        c.fillRect(x + 1, y + 14, 3, 4);
+        c.fillRect(x + 16, y + 14, 3, 4);
+      }
+
+      if (!isPlayer && entity.flashTimer > 0) {
+        c.fillStyle = "rgba(255, 236, 192, .65)";
+        c.fillRect(x - 2, y - 2, 24, 32);
+      }
+    }
+
+    function drawArena() {
+      const c = gameCtx;
+      c.imageSmoothingEnabled = false;
+      if (arenaBackgroundReady && arenaBackground.complete) {
+        c.drawImage(arenaBackground, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+      } else {
+        drawFallbackOvalOffice();
+      }
+
+      // Tiny floor pixels add depth without obscuring the room or furniture.
+      c.fillStyle = "rgba(13, 25, 48, .10)";
+      c.fillRect(0, FLOOR_Y + 2, WORLD_WIDTH, WORLD_HEIGHT - FLOOR_Y);
+
+      drawPixelDummy(game.bot, {
+        outline: "#152333", main: "#345d7b", light: "#6d9ab2"
+      }, false);
+      drawPixelDummy(game.player, {
+        outline: "#331019", main: "#a81b2d", light: "#e34a55"
+      }, true);
+    }
+
+    function updateEntity(entity, axis, dt, isBot = false) {
+      const oldBottom = entity.y + entity.height;
+      entity.x += axis * 180 * dt;
+      if (isBot) {
+        entity.x += entity.vx * dt;
+        entity.vx *= Math.max(0, 1 - 7 * dt);
+        entity.flashTimer = Math.max(0, entity.flashTimer - dt);
+      }
+      entity.x = Math.max(0, Math.min(WORLD_WIDTH - entity.width, entity.x));
+
+      entity.vy += 900 * dt;
+      entity.y += entity.vy * dt;
+      entity.grounded = false;
+
+      if (entity.vy >= 0) {
+        const newBottom = entity.y + entity.height;
+        for (const platform of arenaPlatforms) {
+          const overlaps = entity.x + entity.width > platform.x &&
+            entity.x < platform.x + platform.width;
+          if (overlaps && oldBottom <= platform.y + 1 && newBottom >= platform.y) {
+            entity.y = platform.y - entity.height;
+            entity.vy = 0;
+            entity.grounded = true;
+            break;
+          }
+        }
+      }
+
+      if (entity.y + entity.height >= FLOOR_Y && entity.vy >= 0) {
+        entity.y = FLOOR_Y - entity.height;
+        entity.vy = 0;
+        entity.grounded = true;
+      }
+    }
+
+    function updateArena(dt) {
+      const axis = (game.keys.right ? 1 : 0) - (game.keys.left ? 1 : 0);
+      if (axis) game.player.facing = axis;
+      if (game.jumpQueued && game.player.grounded) {
+        game.player.vy = -475;
+        game.player.grounded = false;
+      }
+      game.jumpQueued = false;
+
+      game.player.attackTimer = Math.max(0, game.player.attackTimer - dt);
+      updateEntity(game.player, axis, dt, false);
+      updateEntity(game.bot, 0, dt, true);
+    }
+
+    function gameLoop(time) {
+      if (arenaScreen.hidden) {
+        game.frameId = 0;
+        return;
+      }
+      const dt = game.lastFrameTime
+        ? Math.min((time - game.lastFrameTime) / 1000, 0.035)
+        : 1 / 60;
+      game.lastFrameTime = time;
+
+      if (pauseOverlay.hidden) updateArena(dt);
+      drawArena();
+      game.frameId = requestAnimationFrame(gameLoop);
+    }
+
+    function startArenaLoop() {
+      if (!game.frameId) {
+        game.lastFrameTime = 0;
+        game.frameId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function attackWithMouse() {
+      if (arenaScreen.hidden || !pauseOverlay.hidden) return;
+      game.player.attackTimer = 0.18;
+      const playerCenter = game.player.x + game.player.width / 2;
+      const botCenter = game.bot.x + game.bot.width / 2;
+      const horizontalDistance = botCenter - playerCenter;
+      const sameDirection = Math.sign(horizontalDistance) === game.player.facing;
+      const verticalDistance = Math.abs(game.player.y - game.bot.y);
+      if (sameDirection && Math.abs(horizontalDistance) < 58 && verticalDistance < 34) {
+        game.bot.vx = game.player.facing * 220;
+        game.bot.vy = -210;
+        game.bot.grounded = false;
+        game.bot.flashTimer = 0.18;
+      }
+    }
+
+    gameCanvas.addEventListener("mousedown", (event) => {
+      if (event.button === 0) {
+        event.preventDefault();
+        attackWithMouse();
+      }
+    });
+
+    gameCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
+    function clearGameKeys() {
+      game.keys.left = false;
+      game.keys.right = false;
+      game.jumpQueued = false;
+    }
+
     function setPaused(paused) {
       pauseOverlay.hidden = !paused;
+      arenaScreen.classList.toggle("is-paused", paused);
+      if (paused) clearGameKeys();
       arenaScreen.focus();
     }
 
@@ -748,6 +1015,7 @@
       arenaScreen.hidden = false;
       setPaused(false);
       arenaScreen.focus();
+      startArenaLoop();
     });
 
     returnToSelectionButton.addEventListener("click", () => setSelectionPaused(false));
@@ -767,19 +1035,40 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-
-      if (!arenaScreen.hidden) {
-        event.preventDefault();
-        setPaused(pauseOverlay.hidden);
+      if (event.key === "Escape") {
+        if (!arenaScreen.hidden) {
+          event.preventDefault();
+          setPaused(pauseOverlay.hidden);
+          return;
+        }
+        if (!characterSelectScreen.hidden) {
+          event.preventDefault();
+          setSelectionPaused(selectionPauseOverlay.hidden);
+        }
         return;
       }
 
-      if (!characterSelectScreen.hidden) {
+      if (arenaScreen.hidden || !pauseOverlay.hidden) return;
+      const key = event.key.toLowerCase();
+      if (key === "a") {
         event.preventDefault();
-        setSelectionPaused(selectionPauseOverlay.hidden);
+        game.keys.left = true;
+      } else if (key === "d") {
+        event.preventDefault();
+        game.keys.right = true;
+      } else if (event.code === "Space") {
+        event.preventDefault();
+        if (!event.repeat) game.jumpQueued = true;
       }
     });
+
+    document.addEventListener("keyup", (event) => {
+      const key = event.key.toLowerCase();
+      if (key === "a") game.keys.left = false;
+      if (key === "d") game.keys.right = false;
+    });
+
+    window.addEventListener("blur", clearGameKeys);
 
     portraits.forEach((portrait, index) => {
       const progress = (index - middleIndex) / middleIndex;
