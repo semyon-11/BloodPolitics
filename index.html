@@ -669,6 +669,13 @@
     const WORLD_WIDTH = 1600;
     const WORLD_HEIGHT = 900;
     const FLOOR_Y = 790;
+
+    // Detailed vector backdrop: loaded once and drawn behind every fighter.
+    const ovalOfficeVector = new Image();
+    let ovalOfficeVectorReady = false;
+    ovalOfficeVector.onload = () => { ovalOfficeVectorReady = true; };
+    ovalOfficeVector.onerror = () => { ovalOfficeVectorReady = false; };
+    ovalOfficeVector.src = "assets/oval-office-vector.svg";
     const GRAVITY = 1720;
     const MOVE_SPEED = 390;
     const JUMP_SPEED = -980;
@@ -891,164 +898,21 @@
     }
 
     function drawOvalOfficeBackground() {
-      const c=gameCtx;
-      const wall=c.createLinearGradient(0,0,0,720);
-      wall.addColorStop(0,"#f1e4c9");
-      wall.addColorStop(.56,"#d9c5a2");
-      wall.addColorStop(1,"#b79a70");
-      c.fillStyle=wall;
-      c.fillRect(0,0,WORLD_WIDTH,WORLD_HEIGHT);
-
-      // Architectural wall panels and upper cornice.
-      c.fillStyle="#6d4b2d";
-      c.fillRect(0,0,WORLD_WIDTH,28);
-      c.fillStyle="#d2b67d";
-      c.fillRect(0,28,WORLD_WIDTH,12);
-      c.fillStyle="#f2e5c8";
-      c.fillRect(0,40,WORLD_WIDTH,8);
-      for(let x=35;x<WORLD_WIDTH;x+=205){
-        fillRounded(c,x,65,174,545,4,"rgba(255,248,229,.16)","rgba(130,96,53,.32)",3);
-        c.fillStyle="rgba(111,77,42,.18)";
-        c.fillRect(x+8,72,3,530);
-        c.fillRect(x+163,72,3,530);
+      const c = gameCtx;
+      if (ovalOfficeVectorReady && ovalOfficeVector.complete) {
+        c.drawImage(ovalOfficeVector, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        return;
       }
 
-      // Central windows looking onto the White House lawn.
-      drawWindow(c,420,105,245,410);
-      drawWindow(c,680,105,245,410);
-      drawWindow(c,940,105,245,410);
-      c.fillStyle="#73502e";
-      c.fillRect(397,84,770,18);
-      c.fillStyle="#d7b878";
-      c.fillRect(397,78,770,8);
-      drawCurtain(c,362,92,95,445,0);
-      drawCurtain(c,1164,92,95,445,1);
-      c.fillStyle="#85603a";
-      c.fillRect(355,84,910,15);
-      c.fillStyle="#e0c386";
-      c.fillRect(355,75,910,9);
-
-      // Wall molding and decorative panels.
-      c.fillStyle="#8b673d";
-      c.fillRect(0,570,WORLD_WIDTH,15);
-      c.fillStyle="#e3d1ac";
-      c.fillRect(0,585,WORLD_WIDTH,12);
-      c.fillStyle="#9c7748";
-      c.fillRect(0,604,WORLD_WIDTH,6);
-      for(let x=25;x< WORLD_WIDTH;x+=185){
-        fillRounded(c,x,625,150,110,2,"#d6c29c","#9b7747",5);
-        c.fillStyle="rgba(255,255,255,.23)";
-        c.fillRect(x+9,634,4,91);
-      }
-
-      // Curved side walls and deep architectural reveals make the room read as an oval,
-      // seen from a clean side-on fighting-game camera rather than from above.
-      const sideShade=c.createLinearGradient(0,0,WORLD_WIDTH,0);
-      sideShade.addColorStop(0,"rgba(67,43,25,.24)");
-      sideShade.addColorStop(.12,"rgba(255,244,219,.03)");
-      sideShade.addColorStop(.5,"rgba(255,249,231,.08)");
-      sideShade.addColorStop(.88,"rgba(255,244,219,.03)");
-      sideShade.addColorStop(1,"rgba(67,43,25,.24)");
-      c.fillStyle=sideShade;
-      c.fillRect(0,45,WORLD_WIDTH,525);
-      c.strokeStyle="rgba(109,76,43,.27)";
-      c.lineWidth=7;
-      c.beginPath();
-      c.moveTo(0,48);
-      c.bezierCurveTo(165,64,210,35,340,48);
-      c.moveTo(1260,48);
-      c.bezierCurveTo(1390,35,1435,64,1600,48);
-      c.stroke();
-
-      // Brass wall sconces on the side panels.
-      for(const sx of [285,1315]){
-        c.save();
-        c.shadowColor="rgba(255,204,119,.45)";
-        c.shadowBlur=18;
-        fillRounded(c,sx-12,270,24,94,8,"#8b673b","#d7b874",3);
-        const glow=c.createLinearGradient(sx,276,sx,353);
-        glow.addColorStop(0,"#fff0c4");
-        glow.addColorStop(.5,"#e5bd75");
-        glow.addColorStop(1,"#9f7540");
-        fillRounded(c,sx-7,282,14,67,6,glow,"#79592f",2);
-        c.restore();
-        c.fillStyle="#d9bd83";
-        c.beginPath(); c.arc(sx,270,8,0,Math.PI*2); c.fill();
-      }
-
-      // A continuous chair rail and deeper baseboard emphasize the side elevation.
-      c.fillStyle="#6f4c2d";
-      c.fillRect(0,552,WORLD_WIDTH,9);
-      c.fillStyle="#e0c68f";
-      c.fillRect(0,561,WORLD_WIDTH,7);
-      c.fillStyle="#86603a";
-      c.fillRect(0,692,WORLD_WIDTH,8);
-      c.fillStyle="#d8bd82";
-      c.fillRect(0,700,WORLD_WIDTH,5);
-      c.fillStyle="rgba(39,24,15,.2)";
-      c.fillRect(0,705,WORLD_WIDTH,7);
-
-      drawFlag(c,170,210,90,175,false);
-      drawFlag(c,1340,210,90,175,true);
-
-      // A framed presidential seal between the windows.
-      c.fillStyle="#a47b42";
-      c.beginPath(); c.arc(800,65,35,0,Math.PI*2); c.fill();
-      c.fillStyle="#e4cf9d";
-      c.beginPath(); c.arc(800,65,27,0,Math.PI*2); c.fill();
-      c.fillStyle="#24405a";
-      c.beginPath(); c.arc(800,65,21,0,Math.PI*2); c.fill();
-      c.fillStyle="#d8bd79";
-      c.font="bold 20px Georgia";
-      c.textAlign="center";
-      c.fillText("★",800,72);
-
-      // One level floor plane across the whole arena. The Oval Office's blue rug
-      // is decorative only; it never changes fighter height or collision.
-      const floor=c.createLinearGradient(0,700,0,900);
-      floor.addColorStop(0,"#8b6745");
-      floor.addColorStop(.12,"#68472f");
-      floor.addColorStop(.5,"#513724");
-      floor.addColorStop(1,"#2d2019");
-      c.fillStyle=floor;
-      c.fillRect(0,700,WORLD_WIDTH,200);
-      c.fillStyle="#3d281c";
-      c.fillRect(0,700,WORLD_WIDTH,12);
-      c.fillStyle="#c3a16b";
-      c.fillRect(0,712,WORLD_WIDTH,5);
-      c.fillStyle="rgba(24,15,10,.3)";
-      c.fillRect(0,717,WORLD_WIDTH,3);
-
-      const rug=c.createLinearGradient(0,735,0,895);
-      rug.addColorStop(0,"#304b70");
-      rug.addColorStop(.18,"#243c5e");
-      rug.addColorStop(.8,"#152b4a");
-      rug.addColorStop(1,"#10223d");
-      c.fillStyle=rug;
-      c.beginPath();
-      c.ellipse(800,830,780,155,0,0,Math.PI*2);
-      c.fill();
-      c.strokeStyle="#c5a66f";
-      c.lineWidth=8;
-      c.beginPath(); c.ellipse(800,830,755,137,0,0,Math.PI*2); c.stroke();
-      c.strokeStyle="rgba(231,210,165,.42)";
-      c.lineWidth=2;
-      c.beginPath(); c.ellipse(800,830,730,116,0,0,Math.PI*2); c.stroke();
-      c.strokeStyle="rgba(220,196,148,.2)";
-      c.lineWidth=2;
-      for(let i=0;i<7;i++){
-        const yy=770+i*18;
-        c.beginPath();
-        c.moveTo(160,yy);
-        c.quadraticCurveTo(800,yy+8,1440,yy);
-        c.stroke();
-      }
-      for(let i=0;i<52;i++){
-        const a=i*Math.PI*2/52;
-        const x=800+744*Math.cos(a), y=830+132*Math.sin(a);
-        c.fillStyle="#d0b278";
-        c.beginPath(); c.arc(x,y,2.8,0,Math.PI*2); c.fill();
-      }
+      // Graceful loading fallback in the same warm palette.
+      const wall = c.createLinearGradient(0, 0, 0, WORLD_HEIGHT);
+      wall.addColorStop(0, "#f4eddf");
+      wall.addColorStop(.72, "#d7c6a5");
+      wall.addColorStop(1, "#765336");
+      c.fillStyle = wall;
+      c.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+      c.fillStyle = "#183451";
+      c.fillRect(0, 700, WORLD_WIDTH, 200);
     }
 
     function drawSofa(c,x,y,w) {
@@ -1146,30 +1010,9 @@
       c.beginPath(); c.arc(x+47,y-3,8,0,Math.PI*2); c.fill();
     }
 
-    function drawArenaFurniture() {
-      const c=gameCtx;
-      drawSofa(c,95,570,370);
-      drawSofa(c,1135,570,370);
-      drawArmchair(c,495,600);
-      drawArmchair(c,955,600);
-      drawResoluteDesk(c);
-      drawCoffeeTable(c,650,710,300);
-      drawSideTable(c,18,700);
-      drawSideTable(c,1488,700);
-      // Plants and small brass details complete the room without blocking movement.
-      for(const x of [300,1300]){
-        c.fillStyle="#8a5a32";
-        c.beginPath(); c.moveTo(x-28,654); c.lineTo(x+28,654); c.lineTo(x+20,704); c.lineTo(x-20,704); c.closePath(); c.fill();
-        for(let i=0;i<7;i++){
-          c.strokeStyle=i%2?"#36583d":"#547347";
-          c.lineWidth=8;
-          c.beginPath();
-          c.moveTo(x,660);
-          c.quadraticCurveTo(x+(i-3)*18,620-i*7,x+(i-3)*24,570-i*4);
-          c.stroke();
-        }
-      }
-    }
+    // All room furnishings are part of the single vector backdrop above.
+    // No separate foreground furniture is drawn over the fighters.
+    function drawArenaFurniture() {}
 
     function drawShadow(c,x,y,w,alpha) {
       c.fillStyle="rgba(5,7,11,"+(alpha == null ? 0.32 : alpha)+")";
@@ -1440,9 +1283,7 @@
       drawOvalOfficeBackground();
       drawArenaFurniture();
 
-      // The front edge of the rug adds depth while preserving the side-on view.
-      c.fillStyle="rgba(9,19,34,.17)";
-      c.fillRect(0,FLOOR_Y+5,WORLD_WIDTH,WORLD_HEIGHT-FLOOR_Y);
+      // Fighters are rendered after the complete room backdrop, on the clear foreground plane.
       drawFighter(game.bot,botSelectedId);
       drawFighter(game.player,playerSelectedId);
 
