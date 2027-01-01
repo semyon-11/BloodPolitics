@@ -13,6 +13,7 @@
       --paper: #f0e9dd;
       --blood: #a91420;
       --blood-bright: #d21c2d;
+      --blood-outline: rgba(165, 28, 43, .88);
     }
 
     * { box-sizing: border-box; }
@@ -69,7 +70,7 @@
       overflow: hidden;
       transform-origin: 50% 50%;
       transform: translateX(-50%) rotate(var(--angle));
-      border: 1px solid rgba(232, 218, 196, .42);
+      border: 1px solid rgba(118, 31, 41, .68);
       border-bottom: 0;
       border-radius: 4px 4px 0 0;
       background: linear-gradient(150deg, #45413b, #151313 65%);
@@ -167,12 +168,11 @@
       min-width: 300px;
       min-height: 76px;
       padding: 18px 40px;
-      border: 2px solid #f5d7d9;
+      border: 1.5px solid var(--blood-outline);
       border-radius: 3px;
       color: #ffffff;
       background: linear-gradient(180deg, #bd1829, #790d19);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .2),
         0 0 0 2px rgba(0, 0, 0, .85),
         0 12px 42px rgba(0, 0, 0, .62);
       font: 800 25px/1.1 Arial, Helvetica, sans-serif;
@@ -184,10 +184,9 @@
 
     .start-button:hover {
       transform: translateY(-3px);
-      border-color: #ffffff;
+      border-color: #d34a56;
       background: linear-gradient(180deg, #df2638, #980f20);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .22),
         0 0 0 2px rgba(0, 0, 0, .75),
         0 14px 45px rgba(0, 0, 0, .7),
         0 0 38px rgba(185, 18, 35, .35);
@@ -198,7 +197,7 @@
     }
 
     .start-button:focus-visible {
-      outline: 2px solid #f5c4c8;
+      outline: 2px solid #a92a39;
       outline-offset: 5px;
     }
 
@@ -269,13 +268,11 @@
       align-items: stretch;
       gap: 18px;
       padding: 38px;
-      border: 1px solid rgba(195, 27, 44, .8);
-      border-top: 4px solid #c51b2c;
+      border: 1px solid var(--blood-outline);
       border-radius: 4px;
       background:
         linear-gradient(145deg, rgba(30, 18, 20, .99), rgba(8, 8, 9, .99) 72%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .07),
         0 0 0 3px rgba(0, 0, 0, .8),
         0 20px 80px rgba(0, 0, 0, .85),
         0 0 42px rgba(130, 12, 25, .2);
@@ -293,7 +290,7 @@
     .pause-action {
       min-height: 68px;
       padding: 17px 22px;
-      border: 2px solid #d34a56;
+      border: 1.5px solid var(--blood-outline);
       border-radius: 3px;
       color: #fffaf4;
       background: linear-gradient(180deg, #b51a2b 0%, #790d19 100%);
@@ -302,7 +299,6 @@
       text-shadow: 0 2px 2px rgba(0, 0, 0, .65);
       cursor: pointer;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .16),
         0 0 0 2px rgba(0, 0, 0, .72),
         0 7px 20px rgba(0, 0, 0, .5);
       transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
@@ -310,10 +306,9 @@
 
     .pause-action:hover {
       transform: translateY(-2px);
-      border-color: #f2c4c7;
+      border-color: #d34a56;
       background: linear-gradient(180deg, #df2638 0%, #970f20 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .2),
         0 0 0 2px rgba(0, 0, 0, .72),
         0 10px 24px rgba(0, 0, 0, .6),
         0 0 24px rgba(185, 18, 35, .22);
@@ -324,20 +319,21 @@
     }
 
     .pause-action.secondary {
-      border-color: rgba(175, 42, 54, .85);
+      border-color: var(--blood-outline);
       color: #e9e1d8;
       background: linear-gradient(180deg, #292326 0%, #111012 100%);
     }
 
     .pause-action.secondary:hover {
-      border-color: #e5a0a6;
+      border-color: #d34a56;
       color: #ffffff;
       background: linear-gradient(180deg, #54202a 0%, #211114 100%);
     }
 
+    .pause-action:focus,
     .pause-action:focus-visible {
-      outline: 2px solid #f5c4c8;
-      outline-offset: 4px;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, .72), 0 7px 20px rgba(0, 0, 0, .5);
     }
 
     @media (max-height: 600px) {
@@ -369,8 +365,8 @@
     <div class="pause-overlay" id="pauseOverlay" hidden>
       <div class="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
         <h2 id="pauseTitle">ПАУЗА</h2>
-        <button class="pause-action" id="resumeButton" type="button">Продолжить бой</button>
-        <button class="pause-action secondary" id="exitMenuButton" type="button">Выйти в меню</button>
+        <button class="pause-action" id="resumeButton" type="button" tabindex="-1">Продолжить бой</button>
+        <button class="pause-action secondary" id="exitMenuButton" type="button" tabindex="-1">Выйти в меню</button>
       </div>
     </div>
   </section>
@@ -407,9 +403,26 @@
 
     function setPaused(paused) {
       pauseOverlay.hidden = !paused;
-      if (paused) resumeButton.focus();
-      else arenaScreen.focus();
+      arenaScreen.focus();
     }
+
+    // Pause menu actions are intentionally mouse-only.
+    [resumeButton, exitMenuButton].forEach((button) => {
+      button.tabIndex = -1;
+      button.addEventListener("mousedown", (event) => event.preventDefault());
+      button.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      });
+      button.addEventListener("keyup", (event) => {
+        if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      });
+    });
 
     startFightButton.addEventListener("click", () => {
       menuScreen.classList.add("is-hidden");
