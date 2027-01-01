@@ -683,22 +683,22 @@
     // Distinct visual profiles let every fighter selected in the roster appear
     // as an individual vector character instead of a generic colored dummy.
     const appearances = {
-      putin: { skin:"#e8c8aa", shade:"#c99578", hair:"#aaa49a", hairDark:"#77746f", suit:"#202b39", suitLight:"#394655", tie:"#8a1828", build:1.02, hairStyle:"receding", age:0.9, face:"narrow" },
-      macron: { skin:"#efc9a8", shade:"#ca987d", hair:"#302b29", hairDark:"#171719", suit:"#202a3a", suitLight:"#3d4a5e", tie:"#172b50", build:0.94, hairStyle:"neat", age:0.55, face:"long" },
-      kennedy: { skin:"#e9c4a1", shade:"#bd8d70", hair:"#4b382d", hairDark:"#29211d", suit:"#242d38", suitLight:"#46505a", tie:"#6c1b25", build:0.96, hairStyle:"full", age:0.45, face:"long" },
-      "theodore-roosevelt": { skin:"#e9c19b", shade:"#b98263", hair:"#55402e", hairDark:"#30231c", suit:"#332b28", suitLight:"#55443a", tie:"#7a1b24", build:1.12, hairStyle:"full", age:0.9, facial:"moustache", face:"round" },
-      reagan: { skin:"#e8c6a6", shade:"#c39172", hair:"#b39b78", hairDark:"#81715d", suit:"#27313b", suitLight:"#4c5966", tie:"#6b1d28", build:1.04, hairStyle:"full", age:0.8, face:"long" },
-      nixon: { skin:"#e5bea0", shade:"#b98569", hair:"#38312c", hairDark:"#201c1a", suit:"#242a31", suitLight:"#414c56", tie:"#74202a", build:1.03, hairStyle:"side", age:0.85, face:"long" },
-      "de-gaulle": { skin:"#e8c7a8", shade:"#c29274", hair:"#aaa69e", hairDark:"#77746d", suit:"#222a33", suitLight:"#46515b", tie:"#6c2029", build:1.02, hairStyle:"receding", age:0.95, face:"long" },
-      khrushchev: { skin:"#edc9a6", shade:"#c48e70", hair:"#c2b7a6", hairDark:"#8c857a", suit:"#34333a", suitLight:"#54515a", tie:"#71202a", build:1.16, hairStyle:"bald", age:0.95, face:"round" },
-      bush: { skin:"#eac5a2", shade:"#bf8c6e", hair:"#a58b68", hairDark:"#74634e", suit:"#27313c", suitLight:"#485866", tie:"#85202b", build:0.98, hairStyle:"short", age:0.7, face:"long" },
-      clinton: { skin:"#edc8a6", shade:"#c48f70", hair:"#a8a49a", hairDark:"#77746d", suit:"#26313c", suitLight:"#4a5865", tie:"#6f1d2a", build:1.04, hairStyle:"full", age:0.72, face:"long" },
-      mao: { skin:"#e7bb96", shade:"#b98262", hair:"#242323", hairDark:"#111113", suit:"#333b43", suitLight:"#4c5963", tie:"#7b202b", build:1.08, hairStyle:"swept", age:0.9, face:"round" },
-      castro: { skin:"#dcae88", shade:"#a97659", hair:"#292522", hairDark:"#111111", suit:"#394235", suitLight:"#58634c", tie:"#303b2d", build:1.12, hairStyle:"curly", age:0.95, facial:"beard", face:"long" },
-      indira: { skin:"#c9916d", shade:"#98654b", hair:"#222022", hairDark:"#101013", suit:"#34333b", suitLight:"#56515b", tie:"#74303a", build:0.9, hairStyle:"long", age:0.75, face:"soft", female:true },
-      truman: { skin:"#e9c2a0", shade:"#bd8869", hair:"#aaa294", hairDark:"#77736d", suit:"#343039", suitLight:"#544d56", tie:"#76202a", build:1.04, hairStyle:"side", age:0.9, face:"round" },
-      "john-paul": { skin:"#edc9a8", shade:"#c29174", hair:"#d1cabe", hairDark:"#99938a", suit:"#eee8dc", suitLight:"#ffffff", tie:"#b8a47b", build:0.95, hairStyle:"short", age:0.9, face:"long", clerical:true },
-      johnson: { skin:"#e8c3a1", shade:"#bd896b", hair:"#73614c", hairDark:"#46392d", suit:"#2d3034", suitLight:"#4b535b", tie:"#79202b", build:1.14, hairStyle:"side", age:0.85, face:"long" }
+      putin: { skin:"#e6c5a7", shade:"#b98268", hair:"#aaa79f", hairDark:"#686761", suit:"#202a36", suitLight:"#3c4856", tie:"#7d1927", build:0.98, hairStyle:"putin", age:0.96, face:"putin", brow:"#5d5148", eye:"#4c4038", nose:0.88, jaw:0.82, hairline:0.78, neck:0.94 },
+      macron: { skin:"#efc8a6", shade:"#c38d70", hair:"#302b29", hairDark:"#171719", suit:"#202a3a", suitLight:"#455366", tie:"#172c50", build:0.94, hairStyle:"macron", age:0.56, face:"macron", brow:"#39312c", eye:"#65717a", nose:1.06, jaw:0.74, hairline:0.86, neck:0.92 },
+      kennedy: { skin:"#e9c4a1", shade:"#bd8d70", hair:"#4b382d", hairDark:"#29211d", suit:"#242d38", suitLight:"#46505a", tie:"#6c1b25", build:0.96, hairStyle:"full", age:0.46, face:"kennedy", brow:"#47372e", eye:"#51483f", nose:1, jaw:0.82 },
+      "theodore-roosevelt": { skin:"#e9c19b", shade:"#b98263", hair:"#55402e", hairDark:"#30231c", suit:"#332b28", suitLight:"#55443a", tie:"#7a1b24", build:1.12, hairStyle:"full", age:0.92, facial:"moustache", face:"roosevelt", brow:"#49382d", eye:"#514238", nose:1.1, jaw:1.12 },
+      reagan: { skin:"#e8c6a6", shade:"#c39172", hair:"#b39b78", hairDark:"#81715d", suit:"#27313b", suitLight:"#4c5966", tie:"#6b1d28", build:1.04, hairStyle:"reagan", age:0.84, face:"reagan", brow:"#77705f", eye:"#5e5347", nose:1.08, jaw:0.95 },
+      nixon: { skin:"#e5bea0", shade:"#b98569", hair:"#38312c", hairDark:"#201c1a", suit:"#242a31", suitLight:"#414c56", tie:"#74202a", build:1.03, hairStyle:"nixon", age:0.88, face:"nixon", brow:"#332c29", eye:"#4c4037", nose:1.04, jaw:0.92 },
+      "de-gaulle": { skin:"#e8c7a8", shade:"#c29274", hair:"#aaa69e", hairDark:"#77746d", suit:"#222a33", suitLight:"#46515b", tie:"#6c2029", build:1.02, hairStyle:"receding", age:0.96, face:"degaulle", brow:"#817b72", eye:"#5d534a", nose:1.12, jaw:0.95 },
+      khrushchev: { skin:"#edc9a6", shade:"#c48e70", hair:"#c2b7a6", hairDark:"#8c857a", suit:"#34333a", suitLight:"#54515a", tie:"#71202a", build:1.16, hairStyle:"bald", age:0.97, face:"khrushchev", brow:"#817568", eye:"#5e5147", nose:1.16, jaw:1.2 },
+      bush: { skin:"#eac5a2", shade:"#bf8c6e", hair:"#a58b68", hairDark:"#74634e", suit:"#27313c", suitLight:"#485866", tie:"#85202b", build:0.98, hairStyle:"short", age:0.72, face:"bush", brow:"#75644f", eye:"#5a4b3f", nose:1.02, jaw:0.9 },
+      clinton: { skin:"#edc8a6", shade:"#c48f70", hair:"#a8a49a", hairDark:"#77746d", suit:"#26313c", suitLight:"#4a5865", tie:"#6f1d2a", build:1.04, hairStyle:"clinton", age:0.74, face:"clinton", brow:"#817d75", eye:"#53616a", nose:1.05, jaw:0.95 },
+      mao: { skin:"#e7bb96", shade:"#b98262", hair:"#242323", hairDark:"#111113", suit:"#333b43", suitLight:"#4c5963", tie:"#7b202b", build:1.08, hairStyle:"mao", age:0.92, face:"mao", brow:"#272323", eye:"#40352e", nose:1.03, jaw:1.1, tunic:true },
+      castro: { skin:"#dcae88", shade:"#a97659", hair:"#292522", hairDark:"#111111", suit:"#394235", suitLight:"#58634c", tie:"#303b2d", build:1.12, hairStyle:"curly", age:0.96, facial:"beard", face:"castro", brow:"#2a2420", eye:"#44372f", nose:1.08, jaw:1.06, military:true },
+      indira: { skin:"#c9916d", shade:"#98654b", hair:"#222022", hairDark:"#101013", suit:"#34333b", suitLight:"#56515b", tie:"#74303a", build:0.9, hairStyle:"indira", age:0.78, face:"indira", brow:"#302626", eye:"#3b302a", nose:0.92, jaw:0.72, female:true, sari:true },
+      truman: { skin:"#e9c2a0", shade:"#bd8869", hair:"#aaa294", hairDark:"#77736d", suit:"#343039", suitLight:"#544d56", tie:"#76202a", build:1.04, hairStyle:"truman", age:0.94, face:"truman", brow:"#777064", eye:"#574b42", nose:1.05, jaw:1.04 },
+      "john-paul": { skin:"#edc9a8", shade:"#c29174", hair:"#d1cabe", hairDark:"#99938a", suit:"#eee8dc", suitLight:"#ffffff", tie:"#b8a47b", build:0.95, hairStyle:"johnpaul", age:0.94, face:"johnpaul", brow:"#aaa49a", eye:"#777067", nose:1.02, jaw:0.85, clerical:true },
+      johnson: { skin:"#e8c3a1", shade:"#bd896b", hair:"#73614c", hairDark:"#46392d", suit:"#2d3034", suitLight:"#4b535b", tie:"#79202b", build:1.15, hairStyle:"johnson", age:0.87, face:"johnson", brow:"#665541", eye:"#514338", nose:1.14, jaw:1.12 }
     };
 
     function getAppearance(id) {
@@ -1017,241 +1017,484 @@
     // Character contact shadows are intentionally omitted: shoes meet the arena floor directly.
 
     function drawHair(c,look) {
-      const hair=look.hair || "#4b4036";
-      const dark=look.hairDark || "#231f1d";
+      const base=look.hair || "#443a32";
+      const dark=look.hairDark || "#211d1a";
+      const style=look.hairStyle || "short";
+      c.save();
       c.fillStyle=dark;
       c.beginPath();
-      if(look.hairStyle==="bald"){
-        c.ellipse(-3,-174,27,19,0,Math.PI,Math.PI*2);
-      } else if(look.hairStyle==="long"){
-        c.moveTo(-27,-184); c.quadraticCurveTo(-37,-204,-8,-208);
-        c.quadraticCurveTo(20,-212,29,-184); c.lineTo(31,-139);
-        c.quadraticCurveTo(10,-128,-23,-143); c.closePath();
-      } else if(look.hairStyle==="curly"){
-        c.ellipse(-1,-183,34,25,0,Math.PI,Math.PI*2);
-        for(let i=0;i<8;i++){ c.beginPath(); c.arc(-25+i*7,-197+(i%2)*4,8,0,Math.PI*2); c.fill(); }
-      } else {
-        c.beginPath();
-        if(look.hairStyle==="receding"){
-          c.moveTo(-29,-171); c.quadraticCurveTo(-38,-205,-9,-207);
-          c.quadraticCurveTo(5,-210,13,-198); c.quadraticCurveTo(27,-197,30,-174);
-          c.quadraticCurveTo(13,-185,2,-181); c.quadraticCurveTo(-12,-187,-29,-171);
-        } else if(look.hairStyle==="swept"){
-          c.moveTo(-29,-170); c.quadraticCurveTo(-37,-207,-4,-209);
-          c.quadraticCurveTo(19,-211,30,-182); c.quadraticCurveTo(12,-196,-8,-187);
-          c.quadraticCurveTo(-19,-179,-29,-170);
-        } else if(look.hairStyle==="side"){
-          c.moveTo(-29,-171); c.quadraticCurveTo(-35,-207,0,-207);
-          c.quadraticCurveTo(29,-207,30,-178); c.quadraticCurveTo(10,-189,-5,-184);
-          c.quadraticCurveTo(-18,-181,-29,-171);
-        } else {
-          c.moveTo(-29,-171); c.quadraticCurveTo(-35,-207,-4,-208);
-          c.quadraticCurveTo(27,-208,30,-178); c.quadraticCurveTo(8,-188,-5,-181);
-          c.quadraticCurveTo(-17,-177,-29,-171);
+      if(style==="putin" || style==="receding"){
+        c.moveTo(-31,-170);
+        c.quadraticCurveTo(-35,-190,-26,-201);
+        c.quadraticCurveTo(-15,-211,-1,-204);
+        c.quadraticCurveTo(10,-209,20,-199);
+        c.quadraticCurveTo(31,-190,29,-172);
+        c.quadraticCurveTo(20,-181,11,-180);
+        c.quadraticCurveTo(0,-185,-10,-179);
+        c.quadraticCurveTo(-21,-181,-31,-170);
+      } else if(style==="macron" || style==="nixon" || style==="johnson"){
+        c.moveTo(-30,-170);
+        c.quadraticCurveTo(-36,-196,-19,-205);
+        c.quadraticCurveTo(-2,-215,18,-202);
+        c.quadraticCurveTo(31,-193,29,-173);
+        c.quadraticCurveTo(16,-183,6,-184);
+        c.quadraticCurveTo(-8,-181,-17,-176);
+        c.closePath();
+      } else if(style==="bald"){
+        c.ellipse(-1,-180,29,21,0,Math.PI,Math.PI*2);
+      } else if(style==="curly"){
+        c.ellipse(-1,-183,33,25,0,Math.PI,Math.PI*2);
+        for(let i=0;i<10;i++){
+          c.beginPath();
+          c.arc(-28+i*6,-195+(i%3)*4,7+(i%2),0,Math.PI*2);
+          c.fill();
         }
+      } else if(style==="indira"){
+        c.moveTo(-30,-175);
+        c.quadraticCurveTo(-42,-210,-8,-211);
+        c.quadraticCurveTo(23,-211,30,-180);
+        c.lineTo(33,-115);
+        c.quadraticCurveTo(4,-104,-26,-123);
+        c.closePath();
+      } else if(style==="mao"){
+        c.moveTo(-31,-171);
+        c.quadraticCurveTo(-34,-210,-2,-211);
+        c.quadraticCurveTo(27,-211,31,-178);
+        c.quadraticCurveTo(6,-192,-7,-184);
+        c.quadraticCurveTo(-20,-180,-31,-171);
+        c.closePath();
+      } else {
+        c.moveTo(-30,-171);
+        c.quadraticCurveTo(-37,-207,-5,-209);
+        c.quadraticCurveTo(27,-210,31,-178);
+        c.quadraticCurveTo(10,-188,-5,-182);
+        c.quadraticCurveTo(-19,-178,-30,-171);
         c.closePath();
       }
       c.fill();
-      c.fillStyle=hair;
-      if(look.hairStyle!=="bald"){
-        c.beginPath();
-        c.moveTo(-25,-180);
-        c.quadraticCurveTo(-25,-200,-6,-202);
-        c.quadraticCurveTo(12,-204,23,-186);
-        c.quadraticCurveTo(6,-195,-7,-188);
-        c.quadraticCurveTo(-18,-183,-25,-180);
+
+      // Hair surface highlights and individual combed strands.
+      c.fillStyle=base;
+      c.beginPath();
+      if(style==="putin" || style==="receding"){
+        c.moveTo(-27,-178);
+        c.quadraticCurveTo(-26,-198,-9,-202);
+        c.quadraticCurveTo(3,-205,12,-197);
+        c.quadraticCurveTo(23,-197,25,-180);
+        c.quadraticCurveTo(14,-188,5,-185);
+        c.quadraticCurveTo(-8,-190,-27,-178);
+      } else if(style==="bald"){
+        c.ellipse(-2,-180,24,15,0,Math.PI,Math.PI*2);
+      } else if(style==="indira"){
+        c.moveTo(-26,-179);
+        c.quadraticCurveTo(-24,-202,-7,-205);
+        c.quadraticCurveTo(13,-208,25,-183);
+        c.lineTo(26,-134);
+        c.quadraticCurveTo(4,-124,-23,-139);
         c.closePath();
-        c.fill();
       } else {
-        c.strokeStyle="rgba(255,255,255,.18)";
-        c.lineWidth=3;
-        c.beginPath(); c.arc(-3,-177,22,Math.PI,Math.PI*1.8); c.stroke();
+        c.moveTo(-26,-179);
+        c.quadraticCurveTo(-27,-200,-8,-203);
+        c.quadraticCurveTo(13,-207,24,-184);
+        c.quadraticCurveTo(8,-194,-7,-187);
+        c.quadraticCurveTo(-17,-183,-26,-179);
       }
+      c.fill();
+
+      c.strokeStyle="rgba(245,226,194,.23)";
+      c.lineWidth=1.5;
+      c.lineCap="round";
+      const strands=style==="curly"?5:7;
+      for(let i=0;i<strands;i++){
+        const x=-22+i*6.2;
+        c.beginPath();
+        c.moveTo(x,-190-(i%2)*3);
+        c.quadraticCurveTo(x+5,-198-(i%3)*2,x+11,-191+(i%2)*2);
+        c.stroke();
+      }
+      if(style==="putin" || style==="receding"){
+        c.strokeStyle="rgba(255,255,255,.36)";
+        c.lineWidth=1;
+        c.beginPath(); c.moveTo(-24,-183); c.quadraticCurveTo(-19,-194,-10,-195); c.stroke();
+        c.beginPath(); c.moveTo(7,-197); c.quadraticCurveTo(18,-197,22,-186); c.stroke();
+      }
+      if(style==="bald"){
+        c.strokeStyle="rgba(255,255,255,.19)";
+        c.lineWidth=2;
+        c.beginPath(); c.arc(-2,-181,23,Math.PI*1.08,Math.PI*1.9); c.stroke();
+      }
+      c.restore();
     }
 
     function drawFace(c,look) {
       const skin=look.skin || "#e5c2a2";
       const shade=look.shade || "#bd8b6d";
-      const face=c.createLinearGradient(-24,-193,34,-138);
-      face.addColorStop(0,"#f5dbc0");
-      face.addColorStop(.38,skin);
+      const type=look.face || "long";
+      const w=type==="roosevelt" || type==="khrushchev" || type==="johnson" ? 1.08 :
+              type==="putin" || type==="macron" || type==="nixon" ? .94 : 1;
+      const h=type==="macron" || type==="degaulle" ? 1.05 :
+              type==="roosevelt" || type==="khrushchev" ? .96 : 1;
+      const face=c.createLinearGradient(-28,-193,38,-137);
+      face.addColorStop(0,"#f7ddc3");
+      face.addColorStop(.25,skin);
+      face.addColorStop(.72,skin);
       face.addColorStop(1,shade);
+      c.save();
+      c.scale(w,h);
       c.fillStyle=face;
       c.beginPath();
-      c.moveTo(-25,-186);
-      c.quadraticCurveTo(-12,-201,10,-196);
-      c.quadraticCurveTo(27,-191,27,-174);
-      c.lineTo(34,-161);
-      c.lineTo(25,-155);
-      c.quadraticCurveTo(24,-141,10,-136);
-      c.quadraticCurveTo(-10,-132,-23,-148);
-      c.quadraticCurveTo(-31,-161,-25,-186);
+      if(type==="putin"){
+        c.moveTo(-25,-188);
+        c.quadraticCurveTo(-13,-200,7,-196);
+        c.quadraticCurveTo(24,-193,26,-177);
+        c.lineTo(36,-161);
+        c.quadraticCurveTo(32,-157,26,-157);
+        c.quadraticCurveTo(23,-145,12,-139);
+        c.quadraticCurveTo(-4,-134,-18,-148);
+        c.quadraticCurveTo(-28,-161,-25,-188);
+      } else if(type==="macron"){
+        c.moveTo(-24,-190);
+        c.quadraticCurveTo(-10,-202,10,-198);
+        c.quadraticCurveTo(25,-194,27,-177);
+        c.lineTo(37,-159);
+        c.quadraticCurveTo(31,-155,25,-157);
+        c.quadraticCurveTo(22,-143,7,-135);
+        c.quadraticCurveTo(-9,-132,-20,-148);
+        c.quadraticCurveTo(-29,-165,-24,-190);
+      } else if(type==="roosevelt" || type==="johnson"){
+        c.moveTo(-27,-185);
+        c.quadraticCurveTo(-16,-201,9,-197);
+        c.quadraticCurveTo(28,-193,28,-174);
+        c.lineTo(39,-159);
+        c.quadraticCurveTo(33,-153,26,-156);
+        c.quadraticCurveTo(24,-141,9,-136);
+        c.quadraticCurveTo(-13,-132,-24,-149);
+        c.quadraticCurveTo(-32,-166,-27,-185);
+      } else if(type==="khrushchev" || type==="truman"){
+        c.moveTo(-27,-185);
+        c.quadraticCurveTo(-12,-203,12,-195);
+        c.quadraticCurveTo(29,-190,28,-171);
+        c.lineTo(39,-157);
+        c.quadraticCurveTo(34,-151,26,-155);
+        c.quadraticCurveTo(24,-140,8,-134);
+        c.quadraticCurveTo(-14,-131,-25,-149);
+        c.quadraticCurveTo(-34,-166,-27,-185);
+      } else if(type==="indira"){
+        c.moveTo(-23,-190);
+        c.quadraticCurveTo(-9,-200,9,-195);
+        c.quadraticCurveTo(24,-190,25,-174);
+        c.lineTo(33,-160);
+        c.quadraticCurveTo(29,-155,23,-156);
+        c.quadraticCurveTo(20,-143,8,-138);
+        c.quadraticCurveTo(-8,-135,-19,-149);
+        c.quadraticCurveTo(-28,-166,-23,-190);
+      } else {
+        c.moveTo(-25,-188);
+        c.quadraticCurveTo(-11,-201,10,-196);
+        c.quadraticCurveTo(27,-192,27,-174);
+        c.lineTo(36,-160);
+        c.quadraticCurveTo(31,-155,25,-157);
+        c.quadraticCurveTo(23,-142,9,-136);
+        c.quadraticCurveTo(-10,-132,-22,-149);
+        c.quadraticCurveTo(-30,-164,-25,-188);
+      }
       c.closePath();
       c.fill();
-      c.strokeStyle="rgba(94,59,45,.42)";
-      c.lineWidth=2;
+      c.strokeStyle="rgba(91,57,44,.42)";
+      c.lineWidth=1.7;
       c.stroke();
 
-      // Ear and cheek contour.
+      // Cheek plane and temple shading add depth without a flat cartoon outline.
+      const cheek=c.createLinearGradient(-12,-164,24,-143);
+      cheek.addColorStop(0,"rgba(255,231,206,.1)");
+      cheek.addColorStop(.55,"rgba(185,115,87,.08)");
+      cheek.addColorStop(1,"rgba(111,65,49,.2)");
+      c.fillStyle=cheek;
+      c.beginPath();
+      c.moveTo(-11,-161);
+      c.quadraticCurveTo(3,-169,20,-160);
+      c.quadraticCurveTo(18,-145,4,-142);
+      c.quadraticCurveTo(-8,-145,-11,-161);
+      c.fill();
+
+      // Ear with rim, inner fold and soft cast shadow.
       c.fillStyle=shade;
-      c.beginPath(); c.ellipse(-24,-163,8,12,-.12,0,Math.PI*2); c.fill();
+      c.beginPath();
+      c.ellipse(-24,-164,8,12,-.12,0,Math.PI*2);
+      c.fill();
       c.fillStyle=skin;
-      c.beginPath(); c.ellipse(-23,-164,4,7,0,0,Math.PI*2); c.fill();
+      c.beginPath();
+      c.ellipse(-24,-165,5,8,-.1,0,Math.PI*2);
+      c.fill();
+      c.strokeStyle="rgba(116,75,58,.65)";
+      c.lineWidth=1.5;
+      c.beginPath();
+      c.moveTo(-27,-168);
+      c.quadraticCurveTo(-19,-170,-21,-162);
+      c.quadraticCurveTo(-25,-158,-27,-163);
+      c.stroke();
 
-      // Eye, brow, nose, mouth and chin are drawn in profile.
-      c.strokeStyle="#544139";
-      c.lineWidth=3.2;
+      // Brow ridge, one visible eye, eyelid and iris in strict side perspective.
+      c.strokeStyle=look.brow || "#514139";
+      c.lineCap="round";
+      c.lineWidth=type==="putin"?3.2:3.8;
       c.beginPath();
-      c.moveTo(9,-177); c.quadraticCurveTo(18,-183,26,-177);
+      if(type==="putin"){
+        c.moveTo(7,-179); c.quadraticCurveTo(17,-184,27,-179);
+      } else if(type==="macron"){
+        c.moveTo(7,-180); c.quadraticCurveTo(18,-186,28,-179);
+      } else {
+        c.moveTo(7,-178); c.quadraticCurveTo(18,-184,28,-178);
+      }
       c.stroke();
-      c.fillStyle="#f4eadf";
-      c.beginPath(); c.ellipse(18,-175,5,2.5,0,0,Math.PI*2); c.fill();
-      c.fillStyle="#3a302b";
-      c.beginPath(); c.arc(20,-175,2.1,0,Math.PI*2); c.fill();
-      c.strokeStyle="rgba(102,66,52,.78)";
-      c.lineWidth=2.2;
+      c.fillStyle="rgba(255,244,229,.86)";
+      c.beginPath(); c.ellipse(19,-174,6.2,3.3,0,0,Math.PI*2); c.fill();
+      c.fillStyle=look.eye || "#493d35";
+      c.beginPath(); c.ellipse(21,-174,2.5,2.9,0,0,Math.PI*2); c.fill();
+      c.fillStyle="rgba(255,255,255,.82)";
+      c.beginPath(); c.arc(21.8,-175.1,.8,0,Math.PI*2); c.fill();
+      c.strokeStyle="rgba(91,59,47,.55)";
+      c.lineWidth=1.4;
+      c.beginPath(); c.moveTo(13,-170); c.quadraticCurveTo(20,-168,26,-170); c.stroke();
+
+      // Individually proportioned nose bridge, tip and nostril.
+      const nose=(look.nose || 1);
+      c.strokeStyle="rgba(116,74,57,.78)";
+      c.lineWidth=2.1;
       c.beginPath();
-      c.moveTo(27,-174); c.quadraticCurveTo(32,-163,35,-160);
-      c.quadraticCurveTo(29,-156,24,-158);
+      c.moveTo(25,-174);
+      c.quadraticCurveTo(29,-167,34,-161-(nose-1)*7);
+      c.quadraticCurveTo(38,-157-(nose-1)*5,31,-156);
+      c.quadraticCurveTo(27,-155,24,-158);
       c.stroke();
-      c.strokeStyle="#835c4c";
+      c.fillStyle="rgba(112,69,52,.55)";
+      c.beginPath(); c.ellipse(29,-157,3.3,1.4,-.15,0,Math.PI*2); c.fill();
+
+      // Nasolabial fold, upper and lower lips, philtrum and chin.
+      c.strokeStyle="rgba(123,75,58,.42)";
+      c.lineWidth=1.5;
+      c.beginPath(); c.moveTo(22,-155); c.quadraticCurveTo(17,-151,21,-146); c.stroke();
+      c.strokeStyle="#805446";
       c.lineWidth=2;
-      c.beginPath(); c.moveTo(22,-150); c.quadraticCurveTo(28,-149,30,-151); c.stroke();
-      c.strokeStyle="rgba(111,66,53,.55)";
-      c.beginPath(); c.moveTo(9,-139); c.quadraticCurveTo(17,-135,23,-140); c.stroke();
+      c.beginPath();
+      c.moveTo(20,-149); c.quadraticCurveTo(27,-151,31,-149);
+      c.quadraticCurveTo(27,-146,22,-147);
+      c.stroke();
+      c.strokeStyle="rgba(255,225,199,.55)";
+      c.lineWidth=1;
+      c.beginPath(); c.moveTo(22,-146); c.quadraticCurveTo(26,-144,30,-147); c.stroke();
+      c.strokeStyle="rgba(111,66,53,.5)";
+      c.lineWidth=1.6;
+      c.beginPath(); c.moveTo(7,-139); c.quadraticCurveTo(18,-133,25,-140); c.stroke();
 
-      if(look.age>.7){
-        c.strokeStyle="rgba(119,77,60,.35)";
-        c.lineWidth=1.3;
-        c.beginPath(); c.moveTo(10,-169); c.lineTo(22,-167); c.stroke();
-        c.beginPath(); c.moveTo(-7,-148); c.quadraticCurveTo(2,-145,9,-147); c.stroke();
+      // Age lines are subtle and vary by person rather than being generic stripes.
+      if(look.age>.65){
+        c.strokeStyle="rgba(121,78,60,"+(0.16+look.age*.12)+")";
+        c.lineWidth=1.1;
+        c.beginPath(); c.moveTo(9,-168); c.quadraticCurveTo(17,-166,24,-168); c.stroke();
+        c.beginPath(); c.moveTo(1,-151); c.quadraticCurveTo(9,-147,15,-149); c.stroke();
+        c.beginPath(); c.moveTo(-5,-142); c.quadraticCurveTo(4,-139,10,-141); c.stroke();
       }
       if(look.facial==="moustache" || look.facial==="beard"){
         c.fillStyle=look.hairDark || "#332b26";
         c.beginPath();
-        c.moveTo(15,-151); c.quadraticCurveTo(25,-156,32,-151);
-        c.quadraticCurveTo(28,-145,19,-146); c.closePath(); c.fill();
+        c.moveTo(14,-151); c.quadraticCurveTo(23,-156,32,-151);
+        c.quadraticCurveTo(28,-145,18,-146);
+        c.closePath(); c.fill();
         if(look.facial==="beard"){
           c.beginPath();
-          c.moveTo(9,-145); c.quadraticCurveTo(21,-137,29,-149);
-          c.quadraticCurveTo(28,-132,13,-132); c.closePath(); c.fill();
+          c.moveTo(8,-146); c.quadraticCurveTo(18,-139,29,-149);
+          c.quadraticCurveTo(27,-132,13,-132);
+          c.quadraticCurveTo(7,-138,8,-146);
+          c.closePath(); c.fill();
         }
       }
+      c.restore();
     }
 
     function drawFighter(entity, selected) {
       const c=gameCtx;
       const look=getAppearance(selected);
       const moving=Math.abs(entity.vx)>15 && entity.grounded;
-      const walk=Math.sin(entity.walkTime*10);
-      const bob=moving?Math.abs(walk)*1.2:0;
+      const walk=Math.sin(entity.walkTime*9);
+      const bob=moving?Math.abs(walk)*1.05:0;
       const attackProgress=entity.attackTimer>0?1-entity.attackTimer/.34:0;
       const attackReach=entity.attackTimer>0?Math.sin(Math.min(1,attackProgress)*Math.PI)*66:0;
+      const bodyScale=look.build || 1;
       c.save();
-      // The vector sprite's shoe soles are 16 px above its local origin.
-      // Lower the artwork to align the soles exactly with the physics floor.
+      // Feet are aligned to the same ground baseline in every animation.
       c.translate(entity.x+entity.width/2,entity.y+entity.height+16-bob);
       c.scale(entity.facing,1);
 
-      // Legs and polished shoes.
-      const stride=moving?walk*13:0;
+      // Shoes and trouser legs: tapered silhouettes with seams and fabric highlights.
+      const stride=moving?walk*11:0;
       c.lineCap="round";
       c.lineJoin="round";
-      c.strokeStyle="#171a20";
-      c.lineWidth=21;
-      c.beginPath(); c.moveTo(-13,-78); c.lineTo(-16+stride,-35); c.stroke();
-      c.beginPath(); c.moveTo(13,-78); c.lineTo(16-stride,-35); c.stroke();
-      c.strokeStyle=look.suit;
-      c.lineWidth=16;
-      c.beginPath(); c.moveTo(-13,-77); c.lineTo(-16+stride,-35); c.stroke();
-      c.beginPath(); c.moveTo(13,-77); c.lineTo(16-stride,-35); c.stroke();
-      c.fillStyle="#17191d";
-      c.beginPath(); c.ellipse(-19+stride,-24,19,8,-.08,0,Math.PI*2); c.fill();
-      c.beginPath(); c.ellipse(19-stride,-24,19,8,-.08,0,Math.PI*2); c.fill();
-      c.fillStyle="rgba(255,255,255,.17)";
-      c.fillRect(-27+stride,-27,16,2); c.fillRect(11-stride,-27,16,2);
+      const legGrad=c.createLinearGradient(-18,-85,18,-26);
+      legGrad.addColorStop(0,look.suitLight);
+      legGrad.addColorStop(.4,look.suit);
+      legGrad.addColorStop(1,"#11171e");
+      c.fillStyle=legGrad;
+      c.beginPath();
+      c.moveTo(-25,-91); c.quadraticCurveTo(-14,-99,-4,-89);
+      c.lineTo(-8+stride,-31); c.quadraticCurveTo(-17,-25,-26+stride,-30);
+      c.closePath(); c.fill();
+      c.beginPath();
+      c.moveTo(3,-89); c.quadraticCurveTo(18,-100,27,-89);
+      c.lineTo(26-stride,-30); c.quadraticCurveTo(16,-24,8-stride,-31);
+      c.closePath(); c.fill();
+      c.strokeStyle="rgba(225,230,231,.16)";
+      c.lineWidth=2;
+      c.beginPath(); c.moveTo(-17,-83); c.lineTo(-19+stride,-37); c.stroke();
+      c.beginPath(); c.moveTo(16,-84); c.lineTo(18-stride,-38); c.stroke();
 
-      // Shirt, jacket torso and shoulders.
-      const jacket=c.createLinearGradient(-35,-145,34,-70);
+      // Dress shoes, with leather shine and separate toe caps.
+      const shoeY=-20;
+      c.fillStyle="#121418";
+      c.beginPath(); c.moveTo(-30+stride,shoeY-7); c.quadraticCurveTo(-26+stride,shoeY-15,-10+stride,shoeY-11);
+      c.quadraticCurveTo(-4+stride,shoeY-8,-4+stride,shoeY-1); c.quadraticCurveTo(-17+stride,shoeY+2,-31+stride,shoeY-1); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(4-stride,shoeY-7); c.quadraticCurveTo(8-stride,shoeY-15,25-stride,shoeY-11);
+      c.quadraticCurveTo(31-stride,shoeY-8,31-stride,shoeY-1); c.quadraticCurveTo(17-stride,shoeY+2,4-stride,shoeY-1); c.closePath(); c.fill();
+      c.strokeStyle="rgba(255,255,255,.27)";
+      c.lineWidth=1.5;
+      c.beginPath(); c.moveTo(-28+stride,shoeY-7); c.quadraticCurveTo(-18+stride,shoeY-12,-9+stride,shoeY-8); c.stroke();
+      c.beginPath(); c.moveTo(7-stride,shoeY-7); c.quadraticCurveTo(17-stride,shoeY-12,26-stride,shoeY-8); c.stroke();
+      c.strokeStyle="rgba(0,0,0,.65)";
+      c.lineWidth=2;
+      c.beginPath(); c.moveTo(-31+stride,shoeY); c.lineTo(-5+stride,shoeY); c.stroke();
+      c.beginPath(); c.moveTo(4-stride,shoeY); c.lineTo(31-stride,shoeY); c.stroke();
+
+      // Jacket torso uses tailored shoulder width and a tapered waist per character.
+      const shoulder=36*bodyScale;
+      const jacket=c.createLinearGradient(-shoulder,-150,shoulder,-70);
       jacket.addColorStop(0,look.suitLight);
-      jacket.addColorStop(.45,look.suit);
+      jacket.addColorStop(.22,look.suit);
+      jacket.addColorStop(.7,look.suit);
       jacket.addColorStop(1,"#111820");
       c.fillStyle=jacket;
       c.beginPath();
-      c.moveTo(-25,-147); c.quadraticCurveTo(-39,-143,-39,-126);
-      c.lineTo(-30,-77); c.quadraticCurveTo(0,-68,31,-78);
-      c.lineTo(38,-126); c.quadraticCurveTo(35,-145,23,-147);
-      c.lineTo(10,-154); c.lineTo(-12,-154); c.closePath();
+      c.moveTo(-22,-148);
+      c.quadraticCurveTo(-shoulder-7,-147,-shoulder-5,-126);
+      c.lineTo(-30*bodyScale,-83);
+      c.quadraticCurveTo(0,-72,31*bodyScale,-83);
+      c.lineTo(shoulder+5,-126);
+      c.quadraticCurveTo(shoulder+7,-147,22,-148);
+      c.lineTo(10,-158); c.lineTo(-11,-158);
+      c.closePath();
       c.fill();
-      c.fillStyle="#f0e8dc";
-      c.beginPath(); c.moveTo(-12,-151); c.lineTo(0,-130); c.lineTo(13,-151); c.lineTo(8,-158); c.lineTo(-8,-158); c.closePath(); c.fill();
-      c.fillStyle=look.tie;
-      c.beginPath(); c.moveTo(-4,-148); c.lineTo(4,-148); c.lineTo(8,-130); c.lineTo(1,-119); c.lineTo(-7,-130); c.closePath(); c.fill();
-      c.fillStyle="rgba(255,255,255,.28)";
-      c.beginPath(); c.moveTo(-28,-137); c.lineTo(-10,-147); c.lineTo(-3,-126); c.lineTo(-16,-114); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(27,-137); c.lineTo(10,-147); c.lineTo(4,-126); c.lineTo(18,-114); c.closePath(); c.fill();
-      c.strokeStyle="rgba(230,230,230,.2)";
+      c.strokeStyle="rgba(0,0,0,.38)";
       c.lineWidth=2;
-      c.beginPath(); c.moveTo(-16,-111); c.lineTo(-16,-82); c.stroke();
-      c.beginPath(); c.moveTo(17,-111); c.lineTo(17,-82); c.stroke();
-
-      // Rear arm held in a compact boxing guard.
-      c.strokeStyle=look.suit;
-      c.lineWidth=17;
-      c.beginPath(); c.moveTo(-28,-137); c.quadraticCurveTo(-47,-122,-34,-103); c.stroke();
-      c.strokeStyle=look.suitLight;
-      c.lineWidth=12;
-      c.beginPath(); c.moveTo(-34,-104); c.lineTo(-17,-116); c.stroke();
-      c.fillStyle=look.skin;
-      c.beginPath(); c.arc(-13,-119,10,0,Math.PI*2); c.fill();
-
-      // Lead arm extends during the mouse-click punch.
-      c.strokeStyle=look.suit;
-      c.lineWidth=19;
-      c.beginPath();
-      c.moveTo(27,-138);
-      if(entity.attackTimer>0){
-        c.lineTo(41+attackReach*.65,-126);
-        c.lineTo(48+attackReach,-126);
-      } else {
-        c.quadraticCurveTo(43,-119,30,-105);
-        c.lineTo(15,-112);
-      }
       c.stroke();
-      c.strokeStyle=look.suitLight;
-      c.lineWidth=11;
+
+      // Shirt front, collar points and tie knot.
+      c.fillStyle="#f1ebdf";
       c.beginPath();
+      c.moveTo(-12,-153); c.lineTo(0,-132); c.lineTo(13,-153);
+      c.lineTo(8,-162); c.lineTo(-8,-162); c.closePath(); c.fill();
+      c.strokeStyle="rgba(143,128,109,.35)";
+      c.lineWidth=1.2;
+      c.beginPath(); c.moveTo(-9,-155); c.lineTo(0,-138); c.lineTo(9,-155); c.stroke();
+      c.fillStyle=look.tie;
+      c.beginPath();
+      c.moveTo(-4,-152); c.lineTo(4,-152); c.lineTo(8,-132);
+      c.lineTo(1,-119); c.lineTo(-7,-132); c.closePath(); c.fill();
+      c.fillStyle="rgba(255,255,255,.2)";
+      c.beginPath(); c.moveTo(-2,-148); c.lineTo(1,-147); c.lineTo(3,-128); c.lineTo(1,-124); c.closePath(); c.fill();
+
+      // Natural lapels, folds, breast pocket and small pocket square.
+      c.fillStyle=look.suitLight;
+      c.beginPath(); c.moveTo(-29,-140); c.lineTo(-11,-153); c.lineTo(-3,-129); c.lineTo(-17,-112); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(29,-140); c.lineTo(11,-153); c.lineTo(5,-129); c.lineTo(18,-112); c.closePath(); c.fill();
+      c.strokeStyle="rgba(225,232,237,.26)";
+      c.lineWidth=1.5;
+      c.beginPath(); c.moveTo(-24,-137); c.lineTo(-14,-118); c.stroke();
+      c.beginPath(); c.moveTo(24,-137); c.lineTo(15,-118); c.stroke();
+      c.fillStyle="rgba(244,239,225,.92)";
+      c.beginPath(); c.moveTo(19,-129); c.lineTo(26,-135); c.lineTo(28,-126); c.closePath(); c.fill();
+      c.strokeStyle="rgba(0,0,0,.25)";
+      c.lineWidth=1.2;
+      c.beginPath(); c.moveTo(-16,-109); c.lineTo(-16,-85); c.stroke();
+      c.beginPath(); c.moveTo(17,-109); c.lineTo(17,-85); c.stroke();
+      c.fillStyle="rgba(225,221,211,.5)";
+      c.beginPath(); c.arc(5,-111,1.5,0,Math.PI*2); c.fill();
+      c.beginPath(); c.arc(5,-99,1.5,0,Math.PI*2); c.fill();
+
+      // Rear arm: bent sleeve, cuff and relaxed closed fist.
+      c.fillStyle=look.suit;
+      c.beginPath();
+      c.moveTo(-28,-139);
+      c.quadraticCurveTo(-48,-137,-46,-118);
+      c.quadraticCurveTo(-43,-105,-31,-103);
+      c.lineTo(-16,-115);
+      c.quadraticCurveTo(-31,-120,-25,-132);
+      c.closePath(); c.fill();
+      c.strokeStyle=look.suitLight;
+      c.lineWidth=2;
+      c.beginPath(); c.moveTo(-42,-119); c.quadraticCurveTo(-36,-111,-28,-110); c.stroke();
+      c.fillStyle="#eee8dd";
+      c.beginPath(); c.moveTo(-32,-108); c.lineTo(-19,-117); c.lineTo(-13,-112); c.lineTo(-24,-101); c.closePath(); c.fill();
+      c.fillStyle=look.skin;
+      c.beginPath(); c.ellipse(-11,-109,9,10,-.25,0,Math.PI*2); c.fill();
+      c.strokeStyle="rgba(112,75,58,.5)";
+      c.lineWidth=1;
+      c.beginPath(); c.moveTo(-15,-112); c.lineTo(-10,-106); c.stroke();
+
+      // Lead arm changes from guard to a straight punch.
+      c.fillStyle=look.suit;
+      c.beginPath();
+      c.moveTo(27,-139);
       if(entity.attackTimer>0){
-        c.moveTo(31,-136); c.lineTo(43+attackReach,-127);
+        c.lineTo(39+attackReach*.5,-134);
+        c.lineTo(48+attackReach,-128);
+        c.lineTo(41+attackReach,-115);
+        c.lineTo(25,-122);
       } else {
-        c.moveTo(26,-112); c.lineTo(15,-118);
+        c.quadraticCurveTo(48,-131,38,-115);
+        c.lineTo(20,-108);
+        c.quadraticCurveTo(13,-112,15,-119);
       }
+      c.closePath(); c.fill();
+      c.strokeStyle=look.suitLight;
+      c.lineWidth=2;
+      c.beginPath();
+      if(entity.attackTimer>0){ c.moveTo(34,-134); c.lineTo(47+attackReach,-126); }
+      else { c.moveTo(34,-119); c.lineTo(20,-113); }
       c.stroke();
+      c.fillStyle="#eee8dd";
+      c.beginPath();
+      if(entity.attackTimer>0){ c.moveTo(42+attackReach,-119); c.lineTo(52+attackReach,-127); c.lineTo(59+attackReach,-121); c.lineTo(49+attackReach,-112); }
+      else { c.moveTo(17,-115); c.lineTo(25,-109); c.lineTo(20,-100); c.lineTo(12,-106); }
+      c.closePath(); c.fill();
       c.fillStyle=look.skin;
       if(entity.attackTimer>0){
-        c.beginPath(); c.arc(52+attackReach,-126,12,0,Math.PI*2); c.fill();
-        c.fillStyle=look.shade;
-        c.fillRect(48+attackReach,-132,13,3);
+        c.beginPath(); c.ellipse(62+attackReach,-124,12,10,-.1,0,Math.PI*2); c.fill();
+        c.fillStyle=look.shade; c.fillRect(60+attackReach,-130,10,2);
       } else {
-        c.beginPath(); c.arc(12,-120,11,0,Math.PI*2); c.fill();
+        c.beginPath(); c.ellipse(15,-103,10,10,-.15,0,Math.PI*2); c.fill();
       }
 
-      // Neck, face and hair sit above the jacket.
+      // Neck, ears, head and hair are layered over the shirt and jacket.
       c.fillStyle=look.shade;
-      fillRounded(c,-10,-164,24,24,6,look.shade);
+      fillRounded(c,-9,-169,23,25,5,look.shade);
+      c.fillStyle=look.skin;
+      fillRounded(c,-7,-169,18,17,4,look.skin);
       drawFace(c,look);
       drawHair(c,look);
 
-      // Fine tailoring details and subtle lapel pin.
+      // Hairline sideburn, subtle side whiskers and realistic tailoring details.
+      if(look.facial==="moustache" || look.facial==="beard"){
+        c.fillStyle=look.hairDark;
+        c.fillRect(-28,-174,5,20);
+      }
+      c.strokeStyle="rgba(255,255,255,.16)";
+      c.lineWidth=1;
+      c.beginPath(); c.moveTo(-31,-91); c.quadraticCurveTo(0,-84,30,-91); c.stroke();
       c.fillStyle="#c6a76b";
-      c.beginPath(); c.arc(-21,-131,3,0,Math.PI*2); c.fill();
-      c.strokeStyle="rgba(255,255,255,.14)";
-      c.lineWidth=1.4;
-      c.beginPath(); c.moveTo(-31,-91); c.lineTo(29,-91); c.stroke();
+      c.beginPath(); c.arc(-22,-132,2.4,0,Math.PI*2); c.fill();
 
       if(entity.hitTimer>0){
-        c.fillStyle="rgba(255,240,220,.4)";
-        c.beginPath(); c.ellipse(0,-103,45,87,0,0,Math.PI*2); c.fill();
+        c.fillStyle="rgba(255,240,220,.18)";
+        c.beginPath(); c.ellipse(0,-103,43,82,0,0,Math.PI*2); c.fill();
       }
       c.restore();
     }
