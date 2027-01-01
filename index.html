@@ -671,7 +671,7 @@
     const FLOOR_Y = 790;
     const GRAVITY = 1720;
     const MOVE_SPEED = 390;
-    const JUMP_SPEED = -790;
+    const JUMP_SPEED = -980;
 
     // Distinct visual profiles let every fighter selected in the roster appear
     // as an individual vector character instead of a generic colored dummy.
@@ -699,16 +699,17 @@
     }
 
     const arenaPlatforms = [
-      { x: 35, y: FLOOR_Y, width: 1530, kind:"floor" },
-      { x: 100, y: 650, width: 365, kind:"sofa" },
-      { x: 1135, y: 650, width: 365, kind:"sofa" },
-      { x: 490, y: 690, width: 160, kind:"chair" },
-      { x: 950, y: 690, width: 160, kind:"chair" },
-      { x: 650, y: 710, width: 300, kind:"coffee" },
-      { x: 720, y: 620, width: 330, kind:"desk" },
-      { x: 20, y: 710, width: 90, kind:"side" },
-      { x: 1490, y: 710, width: 90, kind:"side" }
-    ];
+      // Sofa cushions, chair tops, desk, coffee table and side tables.
+      { x: 108, y: 620, width: 344, kind:"left-sofa-seat" },
+      { x: 1148, y: 620, width: 344, kind:"right-sofa-seat" },
+      { x: 495, y: 600, width: 150, kind:"left-armchair-top" },
+      { x: 955, y: 600, width: 150, kind:"right-armchair-top" },
+      { x: 715, y: 620, width: 350, kind:"resolute-desk" },
+      { x: 18, y: 700, width: 94, kind:"left-side-table" },
+      { x: 1488, y: 700, width: 94, kind:"right-side-table" },
+      { x: 650, y: 710, width: 300, kind:"coffee-table" },
+      { x: 0, y: FLOOR_Y, width: WORLD_WIDTH, kind:"floor" }
+    ].sort((a,b)=>a.y-b.y);
 
     const game = {
       keys: { left:false, right:false },
@@ -1114,9 +1115,23 @@
       }
     }
 
-    function drawShadow(c,x,y,w) {
-      c.fillStyle="rgba(5,7,11,.32)";
-      c.beginPath(); c.ellipse(x,y,w*.48,12,0,0,Math.PI*2); c.fill();
+    function drawShadow(c,x,y,w,alpha) {
+      c.fillStyle="rgba(5,7,11,"+(alpha==null?.32:alpha)+")";
+      c.beginPath();
+      c.ellipse(x,y,w*.48,Math.max(5,w*.12),0,0,Math.PI*2);
+      c.fill();
+    }
+
+    function shadowSurfaceFor(entity) {
+      const footY=entity.y+entity.height;
+      const left=entity.x+entity.width*.16;
+      const right=entity.x+entity.width*.84;
+      let surface=FLOOR_Y;
+      for(const platform of arenaPlatforms){
+        const overlaps=right>platform.x+4 && left<platform.x+platform.width-4;
+        if(overlaps && platform.y>=footY-2 && platform.y<surface) surface=platform.y;
+      }
+      return surface;
     }
 
     function drawHair(c,look) {
@@ -1250,7 +1265,10 @@
       const bob=moving?Math.abs(walk)*3:0;
       const attackProgress=entity.attackTimer>0?1-entity.attackTimer/.34:0;
       const attackReach=entity.attackTimer>0?Math.sin(Math.min(1,attackProgress)*Math.PI)*66:0;
-      drawShadow(c,entity.x+entity.width/2,FLOOR_Y+4,entity.width*1.3);
+      const feetY=entity.y+entity.height;
+      const shadowY=shadowSurfaceFor(entity);
+      const heightAbove= Math.max(0,shadowY-feetY);
+      drawShadow(c,entity.x+entity.width/2,shadowY+4,entity.width*1.3,Math.max(.09,.34-heightAbove/950));
 
       c.save();
       c.translate(entity.x+entity.width/2,entity.y+entity.height-bob);
@@ -1379,8 +1397,8 @@
     }
 
     function resetFight() {
-      game.player=makeEntity(260,playerSelectedId,1);
-      game.bot=makeEntity(1248,botSelectedId,-1);
+      game.player=makeEntity(360,playerSelectedId,1);
+      game.bot=makeEntity(1148,botSelectedId,-1);
       game.keys.left=false;
       game.keys.right=false;
       game.jumpQueued=false;
@@ -1592,7 +1610,7 @@
     });
 
     function onKeyDown(event) {
-      if(event.code==="Escape"){
+      if(event.code==="Escape" || event.key==="Escape"){
         if(event.repeat) return;
         if(!arenaScreen.hidden){
           event.preventDefault();
@@ -1607,27 +1625,33 @@
       }
 
       if(arenaScreen.hidden || !pauseOverlay.hidden) return;
-      // Use physical key codes, so controls work with both Latin and Cyrillic layouts.
-      if(event.code==="KeyA"){
+      const key=String(event.key || "").toLowerCase();
+      const isLeft=event.code==="KeyA" || key==="a" || key==="ф";
+      const isRight=event.code==="KeyD" || key==="d" || key==="в";
+      if(isLeft){
         event.preventDefault();
         game.keys.left=true;
-      } else if(event.code==="KeyD"){
+      } else if(isRight){
         event.preventDefault();
         game.keys.right=true;
-      } else if(event.code==="Space"){
+      } else if(event.code==="Space" || event.key===" "){
         event.preventDefault();
         if(!event.repeat) game.jumpQueued=true;
       }
     }
 
     function onKeyUp(event) {
-      if(event.code==="KeyA") game.keys.left=false;
-      if(event.code==="KeyD") game.keys.right=false;
+      const key=String(event.key || "").toLowerCase();
+      if(event.code==="KeyA" || key==="a" || key==="ф") game.keys.left=false;
+      if(event.code==="KeyD" || key==="d" || key==="в") game.keys.right=false;
     }
 
     window.addEventListener("keydown",onKeyDown,true);
     window.addEventListener("keyup",onKeyUp,true);
     window.addEventListener("blur",clearGameKeys);
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden) clearGameKeys();
+    });
     document.addEventListener("visibilitychange",()=>{
       if(document.hidden) clearGameKeys();
     });
