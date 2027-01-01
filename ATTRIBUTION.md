@@ -45,3 +45,8 @@ The character-selection screen uses a separate set of photographs from the main-
 
 The Commons file pages are the authoritative place to confirm the current author, source, and licence terms before redistribution. Images are used as selectable character portraits and do not imply endorsement by the people depicted or their estates.
 
+
+
+## Arena background artwork
+
+The Oval Office arena background is an original AI-generated pixel-art illustration created specifically for this project with OpenAI image generation. It is a stylized interpretation of the room's familiar features and furniture, not a photograph or an official White House image. The generated artwork is stored at [assets/oval-office-pixel.webp](./assets/oval-office-pixel.webp).
