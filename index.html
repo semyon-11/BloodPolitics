@@ -59,23 +59,24 @@
 
     .portrait-card {
       position: absolute;
-      left: 50%;
-      bottom: -3.5vh;
-      width: clamp(170px, 18.5vw, 340px);
-      height: 78vh;
-      min-height: 520px;
+      left: var(--card-x);
+      top: var(--card-top);
+      width: clamp(118px, 11.5vw, 220px);
+      height: 64vh;
+      min-height: 390px;
+      max-height: 620px;
       margin: 0;
       overflow: hidden;
-      transform-origin: 50% 100%;
+      transform-origin: 50% 50%;
       transform: translateX(-50%) rotate(var(--angle));
-      border: 1px solid rgba(232, 218, 196, .35);
+      border: 1px solid rgba(232, 218, 196, .42);
       border-bottom: 0;
       border-radius: 4px 4px 0 0;
       background: linear-gradient(150deg, #45413b, #151313 65%);
       box-shadow:
-        0 0 0 7px rgba(8, 8, 8, .58),
-        0 14px 52px rgba(0, 0, 0, .55);
-      opacity: .88;
+        0 0 0 3px rgba(8, 8, 8, .58),
+        0 14px 42px rgba(0, 0, 0, .48);
+      opacity: .94;
       will-change: transform;
     }
 
@@ -99,17 +100,7 @@
       transform: scale(1.025);
     }
 
-    .portrait-card:nth-child(1)  { --angle: -51deg; z-index: 1; }
-    .portrait-card:nth-child(2)  { --angle: -41deg; z-index: 2; }
-    .portrait-card:nth-child(3)  { --angle: -31deg; z-index: 3; }
-    .portrait-card:nth-child(4)  { --angle: -21deg; z-index: 4; }
-    .portrait-card:nth-child(5)  { --angle: -11deg; z-index: 5; }
-    .portrait-card:nth-child(6)  { --angle: 0deg;   z-index: 11; }
-    .portrait-card:nth-child(7)  { --angle: 11deg;  z-index: 10; }
-    .portrait-card:nth-child(8)  { --angle: 21deg;  z-index: 9; }
-    .portrait-card:nth-child(9)  { --angle: 31deg;  z-index: 8; }
-    .portrait-card:nth-child(10) { --angle: 41deg;  z-index: 7; }
-    .portrait-card:nth-child(11) { --angle: 51deg;  z-index: 6; }
+    /* Card positions and reverse-fan stacking are assigned per portrait in JavaScript. */
 
     .shade {
       position: absolute;
@@ -213,10 +204,14 @@
     }
 
     @media (max-height: 720px) {
-      .portrait-card { height: 74vh; }
+      .portrait-card { height: 60vh; min-height: 340px; }
       .menu-content { bottom: 38px; gap: 22px; }
       h1 { font-size: clamp(56px, 6.6vw, 88px); }
       .start-button { min-height: 60px; }
+    }
+
+    @media (min-width: 1500px) {
+      .portrait-card { width: clamp(190px, 11.5vw, 230px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -257,9 +252,20 @@
       encodeURIComponent(file) +
       "?width=900";
 
-    portraits.forEach((portrait) => {
+    const middleIndex = (portraits.length - 1) / 2;
+
+    portraits.forEach((portrait, index) => {
+      const progress = (index - middleIndex) / middleIndex;
+      const distanceFromCenter = Math.abs(progress);
       const card = document.createElement("figure");
       card.className = "portrait-card";
+
+      // Even horizontal spacing keeps every face visible. The outer cards
+      // sit above the inner cards, creating a reverse fan rather than a pile.
+      card.style.setProperty("--card-x", `${10 + index * 8}%`);
+      card.style.setProperty("--card-top", `${17 + distanceFromCenter * 6}%`);
+      card.style.setProperty("--angle", `${progress * 5.5}deg`);
+      card.style.zIndex = String(20 + Math.round(distanceFromCenter * 20));
 
       const image = document.createElement("img");
       image.src = fileUrl(portrait.file);
