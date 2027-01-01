@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f5f0e5"/><stop offset=".5" stop-color="#e8deca"/><stop offset="1" stop-color="#cdbb9b"/></linearGradient>
+  <linearGradient id="wallSide"><stop stop-color="#bda986"/><stop offset=".13" stop-color="#ece4d3"/><stop offset=".5" stop-color="#f5efdf"/><stop offset=".87" stop-color="#ece4d3"/><stop offset="1" stop-color="#bda986"/></linearGradient>
+  <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#78552d"/><stop offset=".16" stop-color="#bd9652"/><stop offset=".34" stop-color="#e3c47d"/><stop offset=".52" stop-color="#a87a3e"/><stop offset=".7" stop-color="#dfbd75"/><stop offset=".87" stop-color="#ac8147"/><stop offset="1" stop-color="#6d4a29"/></linearGradient>
+  <linearGradient id="goldLight" x1="0" x2="1"><stop stop-color="#9c713b"/><stop offset=".3" stop-color="#ecd18d"/><stop offset=".6" stop-color="#c39853"/><stop offset="1" stop-color="#f0d998"/></linearGradient>
+  <linearGradient id="window" x2="0" y2="1"><stop stop-color="#b6d7df"/><stop offset=".36" stop-color="#9fc7d0"/><stop offset=".68" stop-color="#d2d9bd"/><stop offset="1" stop-color="#657e55"/></linearGradient>
+  <linearGradient id="deskWood" x1="0" x2="1" y2="1"><stop stop-color="#9e6b39"/><stop offset=".18" stop-color="#57351f"/><stop offset=".46" stop-color="#8e5a30"/><stop offset=".72" stop-color="#452a1c"/><stop offset="1" stop-color="#2e2018"/></linearGradient>
+  <linearGradient id="creamFabric" x1="0" x2="0" y2="1"><stop stop-color="#f3e8d4"/><stop offset=".48" stop-color="#dfcfb6"/><stop offset="1" stop-color="#ad9678"/></linearGradient>
+  <linearGradient id="blueRug" x2="0" y2="1"><stop stop-color="#314d70"/><stop offset=".45" stop-color="#203b5e"/><stop offset="1" stop-color="#142944"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#9b7650"/><stop offset=".2" stop-color="#805b3a"/><stop offset="1" stop-color="#4a3021"/></linearGradient>
+  <radialGradient id="daylight"><stop stop-color="#fff9df" stop-opacity=".82"/><stop offset="1" stop-color="#fff9df" stop-opacity="0"/></radialGradient>
+  <pattern id="wallPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M18 2 C22 8 29 10 29 18 C29 26 22 28 18 34 C14 28 7 26 7 18 C7 10 14 8 18 2Z" fill="none" stroke="#b6a17c" stroke-opacity=".12" stroke-width="1"/>
+    <circle cx="18" cy="18" r="1.3" fill="#a58a60" fill-opacity=".16"/>
+  </pattern>
+  <pattern id="woodGrain" width="90" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0 5 C24 1 42 10 90 4 M0 16 C30 11 52 22 90 14" fill="none" stroke="#e4bd7e" stroke-opacity=".13" stroke-width="1"/>
+  </pattern>
+  <pattern id="rugMotif" width="80" height="40" patternUnits="userSpaceOnUse">
+    <path d="M0 20 Q20 1 40 20 Q60 39 80 20 M40 3 Q29 14 40 20 Q51 26 40 37" fill="none" stroke="#d6bd85" stroke-opacity=".22" stroke-width="2"/>
+    <circle cx="40" cy="20" r="2.2" fill="#d9c28f" fill-opacity=".34"/>
+  </pattern>
+  <filter id="softShadow" x="-25%" y="-25%" width="150%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".27"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="windowGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+  <g id="sashWindow">
+    <rect width="168" height="365" rx="3" fill="#785a39"/>
+    <rect x="7" y="7" width="154" height="351" fill="#f2eee1"/>
+    <rect x="14" y="14" width="142" height="337" fill="url(#window)"/>
+    <path d="M14 225 Q42 178 68 215 T156 205 V351 H14Z" fill="#577953"/>
+    <path d="M14 263 Q48 223 79 248 T156 236 V351 H14Z" fill="#365d42"/>
+    <g fill="#416d4a" opacity=".72">
+      <circle cx="35" cy="211" r="32"/><circle cx="75" cy="198" r="39"/><circle cx="121" cy="213" r="34"/>
+      <circle cx="23" cy="256" r="24"/><circle cx="145" cy="252" r="27"/>
+    </g>
+    <path d="M14 113 H156 M14 235 H156 M85 14 V351" fill="none" stroke="#f9f6eb" stroke-width="9"/>
+    <path d="M18 116 H152 M18 238 H152 M85 18 V347" fill="none" stroke="#b0a58f" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M26 25 L48 25 L48 95 L26 95Z" fill="#fff" opacity=".14"/>
+    <rect x="0" y="0" width="168" height="365" fill="none" stroke="#d8c9a9" stroke-width="6"/>
+  </g>
+  <g id="americanFlag">
+    <path d="M0 0 V230" stroke="#92713f" stroke-width="5"/>
+    <path d="M4 9 C35 5 53 14 76 10 V128 C51 134 29 122 4 128Z" fill="#f4eee0" stroke="#b4a07b" stroke-width="1"/>
+    <g fill="#ad2938">
+      <path d="M4 10 Q40 7 76 10 V20 Q39 17 4 20Z"/><path d="M4 31 Q40 28 76 31 V41 Q39 38 4 41Z"/>
+      <path d="M4 52 Q40 49 76 52 V62 Q39 59 4 62Z"/><path d="M4 73 Q40 70 76 73 V83 Q39 80 4 83Z"/>
+      <path d="M4 94 Q40 91 76 94 V104 Q39 101 4 104Z"/><path d="M4 115 Q40 112 76 115 V125 Q39 122 4 125Z"/>
+    </g>
+    <path d="M4 9 Q25 7 39 10 V62 Q23 61 4 62Z" fill="#233c60"/>
+    <g fill="#f7f1dd"><circle cx="13" cy="18" r="2"/><circle cx="25" cy="18" r="2"/><circle cx="13" cy="31" r="2"/><circle cx="25" cy="31" r="2"/><circle cx="13" cy="44" r="2"/><circle cx="25" cy="44" r="2"/></g>
+  </g>
+  <g id="presidentialFlag">
+    <path d="M0 0 V230" stroke="#92713f" stroke-width="5"/>
+    <path d="M4 9 Q40 6 76 10 V128 Q40 133 4 128Z" fill="#182f4c" stroke="#b6a274" stroke-width="1"/>
+    <circle cx="40" cy="68" r="26" fill="#d9bf7e" stroke="#f1dfb3" stroke-width="2"/>
+    <circle cx="40" cy="68" r="19" fill="#254364" stroke="#96783e" stroke-width="1.5"/>
+    <path d="M40 48 L45 62 L60 62 L48 71 L53 85 L40 76 L27 85 L32 71 L20 62 L35 62Z" fill="#d7bb77"/>
+  </g>
+</defs>
+
+<!-- Continuous oval-room wall and ceiling -->
+<rect width="1600" height="900" fill="url(#wall)"/>
+<path d="M0 0 H1600 V100 Q1330 58 1080 76 Q800 101 520 76 Q260 58 0 100Z" fill="#eee6d6"/>
+<path d="M0 66 Q800 125 1600 66" fill="none" stroke="#a68a5d" stroke-width="9"/>
+<path d="M0 78 Q800 137 1600 78" fill="none" stroke="#f8f1e3" stroke-width="13"/>
+<path d="M0 91 Q800 148 1600 91" fill="none" stroke="#c3a875" stroke-width="3"/>
+<rect y="102" width="1600" height="580" fill="url(#wallPattern)"/>
+<path d="M0 100 Q220 137 410 111 M1190 111 Q1380 137 1600 100" fill="none" stroke="#c7b48e" stroke-width="4" opacity=".72"/>
+
+<!-- Curved classical wall panels -->
+<g fill="none" stroke="#b9a47f" stroke-opacity=".46">
+  <path d="M28 145 Q190 116 350 145 V640 Q190 620 28 640Z" stroke-width="5"/>
+  <path d="M45 163 Q190 139 333 163 V620 Q190 602 45 620Z" stroke-width="2"/>
+  <path d="M1247 145 Q1410 116 1572 145 V640 Q1410 620 1247 640Z" stroke-width="5"/>
+  <path d="M1265 163 Q1410 139 1555 163 V620 Q1410 602 1265 620Z" stroke-width="2"/>
+</g>
+<g fill="#f5eddd" stroke="#c8b58d" stroke-width="3">
+  <path d="M62 177 Q190 148 316 177 L316 194 Q190 168 62 194Z"/>
+  <path d="M1284 177 Q1410 148 1538 177 L1538 194 Q1410 168 1284 194Z"/>
+</g>
+
+<!-- Three tall south-facing windows -->
+<g filter="url(#softShadow)">
+  <use href="#sashWindow" x="480" y="150"/>
+  <use href="#sashWindow" x="716" y="150"/>
+  <use href="#sashWindow" x="952" y="150"/>
+</g>
+<ellipse cx="800" cy="365" rx="430" ry="300" fill="url(#daylight)" opacity=".38"/>
+<!-- Deep window reveals and sill -->
+<path d="M463 516 H1138 L1150 535 H450Z" fill="#e8deca" stroke="#bca985" stroke-width="4"/>
+<path d="M470 522 H1140" stroke="#fff9ec" stroke-width="5"/>
+
+<!-- Gold window treatments: layered valance, swags and tailored side curtains -->
+<path d="M442 153 Q510 102 585 138 Q645 170 708 133 Q780 93 850 133 Q924 170 985 138 Q1060 102 1128 153 L1128 191 Q1050 173 985 189 Q910 211 850 183 Q780 153 708 183 Q645 211 585 189 Q520 173 442 191Z" fill="url(#gold)" stroke="#76542f" stroke-width="5"/>
+<path d="M463 165 Q532 129 585 160 Q646 194 708 153 Q782 119 850 153 Q925 194 985 160 Q1042 129 1108 165" fill="none" stroke="#f2d99c" stroke-width="9" opacity=".72"/>
+<path d="M462 188 Q528 201 590 190 Q650 218 711 190 Q780 168 850 190 Q922 218 983 190 Q1044 201 1108 188" fill="none" stroke="#79552d" stroke-width="4" opacity=".8"/>
+<g>
+ <path d="M446 151 Q485 188 468 524 L514 524 Q520 312 548 158Z" fill="url(#gold)" stroke="#78552f" stroke-width="3"/>
+ <path d="M1124 151 Q1085 188 1102 524 L1056 524 Q1050 312 1022 158Z" fill="url(#gold)" stroke="#78552f" stroke-width="3"/>
+ <path d="M474 169 Q496 280 486 510 M493 172 Q516 310 505 521 M1100 169 Q1078 280 1088 510 M1081 172 Q1058 310 1069 521" fill="none" stroke="#f0d392" stroke-width="7" opacity=".62"/>
+ <path d="M451 514 Q487 545 519 513 L519 531 Q485 552 451 531Z M1051 513 Q1083 545 1119 514 L1119 531 Q1085 552 1051 531Z" fill="#d5b36e" stroke="#8c6537" stroke-width="3"/>
+</g>
+<!-- Drapery trim -->
+<path d="M448 195 Q500 215 545 198 Q590 223 637 199 Q682 218 728 193 Q780 172 832 193 Q878 218 923 199 Q970 223 1015 198 Q1062 215 1122 195" fill="none" stroke="#e9d093" stroke-width="6"/>
+<path d="M452 204 Q500 224 545 207 Q590 232 637 208 Q682 227 728 202 Q780 181 832 202 Q878 227 923 208 Q970 232 1015 207 Q1062 224 1118 204" fill="none" stroke="#8a6237" stroke-width="2"/>
+
+<!-- Wall artworks in gilded frames -->
+<g filter="url(#softShadow)">
+  <g transform="translate(118 230)">
+    <rect width="150" height="190" rx="2" fill="#8b693a"/>
+    <rect x="7" y="7" width="136" height="176" fill="#e8d8b3"/>
+    <rect x="15" y="15" width="120" height="160" fill="#4b5b55"/>
+    <path d="M18 120 Q50 72 76 105 T132 92 V172 H18Z" fill="#314b42"/>
+    <path d="M30 112 Q58 80 79 101 T125 96" fill="none" stroke="#c1a06a" stroke-width="3"/>
+    <rect x="21" y="21" width="108" height="148" fill="none" stroke="#d1b779" stroke-width="3"/>
+  </g>
+  <g transform="translate(1330 230)">
+    <rect width="150" height="190" rx="2" fill="#8b693a"/>
+    <rect x="7" y="7" width="136" height="176" fill="#e8d8b3"/>
+    <rect x="15" y="15" width="120" height="160" fill="#65736b"/>
+    <path d="M20 118 Q48 90 76 107 T131 88 V172 H20Z" fill="#3e5146"/>
+    <path d="M24 52 Q70 25 126 58" fill="none" stroke="#e1c98b" stroke-width="3"/>
+    <rect x="21" y="21" width="108" height="148" fill="none" stroke="#d1b779" stroke-width="3"/>
+  </g>
+</g>
+
+<!-- Flags behind the desk -->
+<g transform="translate(580 380) scale(.88)"><use href="#americanFlag"/></g>
+<g transform="translate(986 380) scale(.88)"><use href="#presidentialFlag"/></g>
+
+<!-- Presidential chair, partly concealed by the desk -->
+<g filter="url(#softShadow)">
+  <path d="M727 438 Q734 394 800 390 Q867 394 874 438 L866 558 H735Z" fill="#4f2020" stroke="#321719" stroke-width="7"/>
+  <path d="M747 435 Q800 409 854 435 L849 525 Q800 549 751 525Z" fill="#6c2c2c" stroke="#a56a4c" stroke-width="3"/>
+  <path d="M765 447 Q800 430 835 447 M764 464 Q800 447 836 464" fill="none" stroke="#c08b62" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M750 550 V579 M850 550 V579" stroke="#7d5a38" stroke-width="12"/>
+</g>
+
+<!-- Desk silhouette and ornate Resolute Desk -->
+<g filter="url(#softShadow)">
+  <path d="M612 548 H990 L976 651 H627Z" fill="url(#deskWood)" stroke="#302018" stroke-width="8"/>
+  <path d="M612 548 H990 L985 575 H617Z" fill="#b1854d" stroke="#4b2c1b" stroke-width="5"/>
+  <path d="M621 552 H982" stroke="#e0ba78" stroke-width="5" opacity=".8"/>
+  <rect x="635" y="575" width="331" height="65" fill="url(#woodGrain)"/>
+  <g fill="#4b2d1e" stroke="#bf9257" stroke-width="4">
+    <rect x="654" y="580" width="68" height="52" rx="2"/>
+    <rect x="740" y="580" width="68" height="52" rx="2"/>
+    <rect x="826" y="580" width="68" height="52" rx="2"/>
+    <rect x="912" y="580" width="42" height="52" rx="2"/>
+  </g>
+  <g fill="#d6b475" stroke="#6e4b2b" stroke-width="2">
+    <circle cx="688" cy="605" r="5"/><circle cx="774" cy="605" r="5"/><circle cx="860" cy="605" r="5"/><circle cx="933" cy="605" r="5"/>
+  </g>
+  <path d="M638 644 H964" stroke="#d2a969" stroke-width="6"/>
+  <path d="M650 650 V677 M952 650 V677" stroke="#4c2e1d" stroke-width="15"/>
+  <path d="M630 678 H975" stroke="#2c1d16" stroke-width="8"/>
+  <rect x="760" y="554" width="84" height="15" rx="2" fill="#c7a363" stroke="#6d4e2f" stroke-width="2"/>
+  <path d="M775 561 H828" stroke="#5b4026" stroke-width="2"/>
+  <!-- Papers, telephone and small equestrian-style sculpture -->
+  <path d="M666 536 L713 532 L721 545 L672 549Z" fill="#eee6d2" stroke="#9c8b6a" stroke-width="2"/>
+  <path d="M674 539 L708 536" stroke="#b3a184" stroke-width="2"/>
+  <path d="M906 539 Q919 529 935 538 L933 550 H908Z" fill="#1d2225" stroke="#b89a68" stroke-width="2"/>
+  <path d="M800 531 Q812 515 825 524 L837 517 L842 530 L828 536 L814 535Z" fill="#282722" stroke="#bda16b" stroke-width="2"/>
+</g>
+
+<!-- Side cabinets and lamps, arranged symmetrically in the background -->
+<g filter="url(#softShadow)">
+  <g transform="translate(65 490)">
+    <rect x="0" y="64" width="210" height="99" fill="url(#deskWood)" stroke="#422a1c" stroke-width="5"/>
+    <rect x="9" y="77" width="192" height="72" fill="#513321" stroke="#b58950" stroke-width="3"/>
+    <rect x="24" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
+    <rect x="82" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
+    <rect x="140" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
+    <circle cx="47" cy="111" r="3" fill="#dfbd7e"/><circle cx="105" cy="111" r="3" fill="#dfbd7e"/><circle cx="163" cy="111" r="3" fill="#dfbd7e"/>
+    <path d="M10 161 V190 M200 161 V190" stroke="#4b2c1d" stroke-width="12"/>
+    <path d="M62 53 H150" stroke="#bd9658" stroke-width="5"/>
+  </g>
+  <g transform="translate(1325 490)">
+    <rect x="0" y="64" width="210" height="99" fill="url(#deskWood)" stroke="#422a1c" stroke-width="5"/>
+    <rect x="9" y="77" width="192" height="72" fill="#513321" stroke="#b58950" stroke-width="3"/>
+    <rect x="24" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
+    <rect x="82" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
+    <rect x="140" y="88" width="46" height="49" fill="#3a281d" stroke="#b58a51" stroke-width="2"/>
+    <circle cx="47" cy="111" r="3" fill="#dfbd7e"/><circle cx="105" cy="111" r="3" fill="#dfbd7e"/><circle cx="163" cy="111" r="3" fill="#dfbd7e"/>
+    <path d="M10 161 V190 M200 161 V190" stroke="#4b2c1d" stroke-width="12"/>
+    <path d="M62 53 H150" stroke="#bd9658" stroke-width="5"/>
+  </g>
+</g>
+<g>
+  <g transform="translate(140 414)">
+    <path d="M48 0 V78" stroke="#997447" stroke-width="7"/>
+    <path d="M10 78 Q48 40 86 78 L77 101 H19Z" fill="#f4ead5" stroke="#b9955b" stroke-width="4"/>
+    <path d="M23 82 Q48 59 73 82" fill="none" stroke="#fff9ee" stroke-width="5"/>
+    <ellipse cx="48" cy="110" rx="36" ry="7" fill="#9a7542"/>
+  </g>
+  <g transform="translate(1373 414)">
+    <path d="M48 0 V78" stroke="#997447" stroke-width="7"/>
+    <path d="M10 78 Q48 40 86 78 L77 101 H19Z" fill="#f4ead5" stroke="#b9955b" stroke-width="4"/>
+    <path d="M23 82 Q48 59 73 82" fill="none" stroke="#fff9ee" stroke-width="5"/>
+    <ellipse cx="48" cy="110" rx="36" ry="7" fill="#9a7542"/>
+  </g>
+</g>
+
+<!-- Cream sofas at the far sides, fully behind the fighters -->
+<g filter="url(#softShadow)">
+  <g transform="translate(35 610)">
+    <path d="M0 66 Q0 8 37 0 H242 Q282 8 282 62 V112 H0Z" fill="url(#creamFabric)" stroke="#9b8060" stroke-width="6"/>
+    <path d="M22 52 Q22 22 56 18 H230 Q260 22 260 54 V90 H22Z" fill="#eadfca" stroke="#c2ad8b" stroke-width="3"/>
+    <path d="M33 19 Q70 5 96 22 V88 Q65 102 33 82Z M104 20 Q145 6 177 22 V88 Q140 101 104 88Z M185 22 Q220 10 248 25 V82 Q217 100 185 88Z" fill="none" stroke="#c5b18e" stroke-width="3" opacity=".78"/>
+    <path d="M10 71 H272" stroke="#fff8e8" stroke-width="5" opacity=".62"/>
+    <path d="M22 111 V137 M257 111 V137" stroke="#573a26" stroke-width="15"/>
+    <path d="M40 18 Q55 40 52 80 M226 17 Q212 43 218 81" fill="none" stroke="#faf2e4" stroke-width="5" opacity=".6"/>
+    <path d="M70 18 Q81 8 94 18 M189 18 Q202 8 215 18" fill="none" stroke="#b8a17c" stroke-width="2"/>
+  </g>
+  <g transform="translate(1283 610)">
+    <path d="M0 66 Q0 8 37 0 H242 Q282 8 282 62 V112 H0Z" fill="url(#creamFabric)" stroke="#9b8060" stroke-width="6"/>
+    <path d="M22 52 Q22 22 56 18 H230 Q260 22 260 54 V90 H22Z" fill="#eadfca" stroke="#c2ad8b" stroke-width="3"/>
+    <path d="M33 19 Q70 5 96 22 V88 Q65 102 33 82Z M104 20 Q145 6 177 22 V88 Q140 101 104 88Z M185 22 Q220 10 248 25 V82 Q217 100 185 88Z" fill="none" stroke="#c5b18e" stroke-width="3" opacity=".78"/>
+    <path d="M10 71 H272" stroke="#fff8e8" stroke-width="5" opacity=".62"/>
+    <path d="M22 111 V137 M257 111 V137" stroke="#573a26" stroke-width="15"/>
+    <path d="M40 18 Q55 40 52 80 M226 17 Q212 43 218 81" fill="none" stroke="#faf2e4" stroke-width="5" opacity=".6"/>
+    <path d="M70 18 Q81 8 94 18 M189 18 Q202 8 215 18" fill="none" stroke="#b8a17c" stroke-width="2"/>
+  </g>
+</g>
+
+<!-- Decorative plants at the extreme edges -->
+<g>
+  <g transform="translate(16 575)">
+    <path d="M20 90 H86 L76 154 H30Z" fill="#9a6d3d" stroke="#5a3924" stroke-width="5"/>
+    <path d="M52 92 Q6 42 18 4 Q50 30 52 92 Q64 25 100 4 Q102 51 52 92 Q24 45 3 48 Q22 84 52 92" fill="#3c6342" stroke="#274b33" stroke-width="4"/>
+    <path d="M52 94 Q35 17 58 0 Q77 47 52 94" fill="#66804d"/>
+  </g>
+  <g transform="translate(1498 575)">
+    <path d="M20 90 H86 L76 154 H30Z" fill="#9a6d3d" stroke="#5a3924" stroke-width="5"/>
+    <path d="M52 92 Q6 42 18 4 Q50 30 52 92 Q64 25 100 4 Q102 51 52 92 Q24 45 3 48 Q22 84 52 92" fill="#3c6342" stroke="#274b33" stroke-width="4"/>
+    <path d="M52 94 Q35 17 58 0 Q77 47 52 94" fill="#66804d"/>
+  </g>
+</g>
+
+<!-- Chair rail, baseboard and continuous polished floor -->
+<path d="M0 684 Q800 704 1600 684" fill="none" stroke="#76512f" stroke-width="13"/>
+<path d="M0 691 Q800 711 1600 691" fill="none" stroke="#d1b578" stroke-width="5"/>
+<rect y="700" width="1600" height="200" fill="url(#floor)"/>
+<path d="M0 709 H1600" stroke="#d2b17b" stroke-width="7"/>
+<path d="M0 720 H1600" stroke="#3a2519" stroke-width="4" opacity=".7"/>
+<!-- Long boards and subtle polished highlights -->
+<g stroke="#d8b482" stroke-opacity=".17" stroke-width="2">
+  <path d="M0 760 H1600 M0 812 H1600 M0 864 H1600"/>
+  <path d="M120 720 V900 M380 720 V900 M640 720 V900 M900 720 V900 M1160 720 V900 M1420 720 V900"/>
+</g>
+<g fill="none" stroke="#3b2519" stroke-opacity=".23" stroke-width="3">
+  <path d="M0 786 Q400 777 800 786 T1600 786 M0 840 Q400 831 800 840 T1600 840"/>
+</g>
+<!-- Oval blue carpet with woven border; placed beneath the fighters in depth -->
+<ellipse cx="800" cy="832" rx="790" ry="139" fill="#182c48" opacity=".58"/>
+<ellipse cx="800" cy="822" rx="782" ry="132" fill="url(#blueRug)" stroke="#b9965d" stroke-width="11"/>
+<ellipse cx="800" cy="822" rx="758" ry="112" fill="url(#rugMotif)" stroke="#d6bd85" stroke-width="3"/>
+<ellipse cx="800" cy="822" rx="729" ry="91" fill="none" stroke="#a98b57" stroke-width="4" stroke-dasharray="5 9"/>
+<ellipse cx="800" cy="822" rx="190" ry="65" fill="#243f62" stroke="#c7a66c" stroke-width="6" opacity=".88"/>
+<ellipse cx="800" cy="822" rx="173" ry="52" fill="none" stroke="#d8c18e" stroke-opacity=".68" stroke-width="2"/>
+<path d="M800 778 L813 811 L848 812 L820 833 L830 867 L800 847 L770 867 L780 833 L752 812 L787 811Z" fill="#b8995c" opacity=".45"/>
+
+<!-- Soft vignette and daylight ambience -->
+<rect width="1600" height="900" fill="url(#daylight)" opacity=".08"/>
+<path d="M0 0 H1600 V900 H0Z" fill="none" stroke="#23170f" stroke-opacity=".12" stroke-width="48"/>
+</svg>
