@@ -220,6 +220,197 @@
       .portrait-card { width: clamp(190px, 11.5vw, 230px); }
     }
 
+
+    /* Character selection screen */
+    .character-select-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(111, 15, 27, .22), transparent 58%),
+        linear-gradient(145deg, #111012, #070708 70%);
+    }
+
+    .character-select-screen[hidden],
+    .selection-pause-overlay[hidden] { display: none !important; }
+
+    .selection-screen-title {
+      flex: 0 0 68px;
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      font: 900 var(--ui-font-size)/1.1 var(--ui-font);
+      letter-spacing: .09em;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, .8);
+    }
+
+    .selection-columns {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1px;
+      padding: 0 22px 110px;
+    }
+
+    .selection-panel {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--blood-outline);
+      border-radius: 3px;
+      background: rgba(8, 8, 10, .84);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .42);
+    }
+
+    .selection-panel-heading {
+      flex: 0 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--blood-outline);
+      background: linear-gradient(100deg, rgba(74, 13, 22, .7), rgba(18, 11, 13, .92));
+      color: #f0e9dd;
+      font: 800 var(--ui-font-size)/1.1 var(--ui-font);
+    }
+
+    .selection-side-name {
+      flex: 0 0 auto;
+      color: var(--blood-bright);
+      letter-spacing: .07em;
+    }
+
+    .selected-fighter-name {
+      min-width: 0;
+      overflow: hidden;
+      color: #f0e9dd;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font: 700 var(--ui-font-size)/1.1 var(--ui-font);
+    }
+
+    .character-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-content: start;
+      gap: 10px;
+      padding: 14px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: #72202b #100d0f;
+      scrollbar-width: thin;
+    }
+
+    .character-card {
+      min-width: 0;
+      height: clamp(190px, 22vh, 232px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      padding: 6px;
+      overflow: hidden;
+      border: 1.5px solid rgba(116, 31, 42, .72);
+      border-radius: 3px;
+      color: #f0e9dd;
+      background: linear-gradient(155deg, rgba(38, 25, 28, .94), rgba(12, 11, 13, .98));
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .36);
+      font: 800 var(--ui-font-size)/1.05 var(--ui-font);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .14s ease, background .14s ease, box-shadow .14s ease, transform .14s ease;
+    }
+
+    .character-card:hover {
+      transform: translateY(-2px);
+      border-color: #a92a39;
+      background: linear-gradient(155deg, rgba(78, 23, 32, .96), rgba(20, 11, 14, .98));
+    }
+
+    .character-card.is-selected {
+      border-color: #d52a3c;
+      background: linear-gradient(155deg, rgba(103, 21, 33, .98), rgba(25, 10, 14, .99));
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, .9),
+        0 0 22px rgba(177, 19, 38, .35),
+        0 7px 18px rgba(0, 0, 0, .55);
+    }
+
+    .character-card img {
+      display: block;
+      width: 100%;
+      height: calc(100% - 68px);
+      min-height: 0;
+      flex: 1 1 auto;
+      object-fit: cover;
+      object-position: 50% 14%;
+      border-radius: 2px;
+      background: #211a1b;
+      filter: grayscale(.28) contrast(1.08) brightness(.86);
+      transition: filter .14s ease;
+    }
+
+    .character-card.is-selected img,
+    .character-card:hover img {
+      filter: grayscale(.05) contrast(1.08) brightness(.98);
+    }
+
+    .character-card span {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+      overflow-wrap: anywhere;
+      color: inherit;
+      font: 800 var(--ui-font-size)/1.02 var(--ui-font);
+    }
+
+    .selection-start-button {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      z-index: 4;
+      transform: translateX(-50%);
+    }
+
+    .selection-start-button:hover {
+      transform: translate(-50%, -3px);
+    }
+
+    .selection-start-button:active {
+      transform: translate(-50%, 1px) scale(.985);
+    }
+
+    .selection-pause-dialog { z-index: 5; }
+
+    @media (max-width: 1180px) {
+      .character-grid { gap: 7px; padding: 10px; }
+      .character-card { height: clamp(178px, 21vh, 210px); padding: 5px; }
+      .selection-columns { padding-left: 12px; padding-right: 12px; }
+    }
+
+    @media (max-height: 760px) {
+      .selection-screen-title { flex-basis: 54px; }
+      .selection-panel-heading { min-height: 58px; }
+      .character-card { height: 175px; }
+      .character-card span { min-height: 50px; }
+      .selection-columns { padding-bottom: 94px; }
+      .selection-start-button { bottom: 14px; }
+    }
+
     /* Arena screen */
     .menu.is-hidden { display: none; }
 
@@ -363,9 +554,42 @@
 
     <section class="menu-content">
       <h1>Blood <span>Politics</span></h1>
-      <button class="start-button" id="startFightButton" type="button">Начать бой</button>
+      <button class="start-button" id="playButton" type="button">Играть</button>
     </section>
   </main>
+
+
+  <section class="character-select-screen" id="characterSelectScreen" aria-label="Выбор героев" tabindex="-1" hidden>
+    <header class="selection-screen-title">ВЫБОР ГЕРОЕВ</header>
+
+    <div class="selection-columns">
+      <section class="selection-panel" aria-label="Выбор героя для игрока">
+        <header class="selection-panel-heading">
+          <span class="selection-side-name">ИГРОК</span>
+          <span class="selected-fighter-name" id="playerSelectedName">Владимир Путин</span>
+        </header>
+        <div class="character-grid" id="playerCharacterGrid"></div>
+      </section>
+
+      <section class="selection-panel" aria-label="Выбор героя для бота">
+        <header class="selection-panel-heading">
+          <span class="selection-side-name">БОТ</span>
+          <span class="selected-fighter-name" id="botSelectedName">Эмманюэль Макрон</span>
+        </header>
+        <div class="character-grid" id="botCharacterGrid"></div>
+      </section>
+    </div>
+
+    <button class="start-button selection-start-button" id="startFightButton" type="button">Начать бой</button>
+
+    <div class="pause-overlay selection-pause-overlay" id="selectionPauseOverlay" hidden>
+      <div class="pause-dialog selection-pause-dialog" role="dialog" aria-modal="true" aria-labelledby="selectionPauseTitle">
+        <h2 id="selectionPauseTitle">ПАУЗА</h2>
+        <button class="pause-action" id="returnToSelectionButton" type="button" tabindex="-1">Вернуться</button>
+        <button class="pause-action secondary" id="exitSelectionMenuButton" type="button" tabindex="-1">Выйти в меню</button>
+      </div>
+    </div>
+  </section>
 
   <section class="arena-screen" id="arenaScreen" aria-label="Арена — Овальный кабинет" tabindex="-1" hidden>
     <div class="arena-backdrop" aria-hidden="true"></div>
@@ -395,6 +619,25 @@
       { name: "Dwight D. Eisenhower", file: "Dwight D. Eisenhower, official photo portrait, May 29, 1959.jpg" }
     ];
 
+    const fighters = [
+      { id: "putin", name: "Владимир Путин", file: "Vladimir Putin portrait (2024-02-23).png" },
+      { id: "macron", name: "Эмманюэль Макрон", file: "Emmanuel Macron May 2024.jpg" },
+      { id: "kennedy", name: "Джон Ф. Кеннеди", file: "John F Kennedy.jpg" },
+      { id: "theodore-roosevelt", name: "Теодор Рузвельт", file: "Theodore Roosevelt 1901 Portrait (3x4 cropped).jpg" },
+      { id: "reagan", name: "Рональд Рейган", file: "Official Portrait of President Reagan 1981 (cropped)(c).jpg" },
+      { id: "nixon", name: "Ричард Никсон", file: "Richard Nixon presidential portrait.jpg" },
+      { id: "de-gaulle", name: "Шарль де Голль", file: "De Gaulle-OWI.jpg" },
+      { id: "khrushchev", name: "Никита Хрущёв", file: "Nikita Khrushchev official portrait.jpg" },
+      { id: "bush", name: "Джордж Буш-младший", file: "P43 George W. Bush 3x4.jpg" },
+      { id: "clinton", name: "Билл Клинтон", file: "44 Bill Clinton 3x4.jpg" },
+      { id: "mao", name: "Мао Цзэдун", file: "Mao Tse Tung.jpg" },
+      { id: "castro", name: "Фидель Кастро", file: "Fidel Castro.jpg" },
+      { id: "indira", name: "Индира Ганди", file: "Indira Gandhi official portrait.png" },
+      { id: "truman", name: "Гарри Трумэн", file: "Harry S Truman Portrait.jpg" },
+      { id: "john-paul", name: "Иоанн Павел II", file: "Pope John Paul-II.jpg" },
+      { id: "johnson", name: "Линдон Джонсон", file: "Lyndon B. Johnson presidential portrait.jpg" }
+    ];
+
     const fan = document.getElementById("portraitFan");
     const fileUrl = (file) =>
       "https://commons.wikimedia.org/wiki/Special:FilePath/" +
@@ -404,19 +647,81 @@
     const middleIndex = (portraits.length - 1) / 2;
 
     const menuScreen = document.querySelector(".menu");
-    const arenaScreen = document.getElementById("arenaScreen");
+    const playButton = document.getElementById("playButton");
+    const characterSelectScreen = document.getElementById("characterSelectScreen");
+    const playerCharacterGrid = document.getElementById("playerCharacterGrid");
+    const botCharacterGrid = document.getElementById("botCharacterGrid");
+    const playerSelectedName = document.getElementById("playerSelectedName");
+    const botSelectedName = document.getElementById("botSelectedName");
     const startFightButton = document.getElementById("startFightButton");
+    const selectionPauseOverlay = document.getElementById("selectionPauseOverlay");
+    const returnToSelectionButton = document.getElementById("returnToSelectionButton");
+    const exitSelectionMenuButton = document.getElementById("exitSelectionMenuButton");
+
+    const arenaScreen = document.getElementById("arenaScreen");
     const pauseOverlay = document.getElementById("pauseOverlay");
     const resumeButton = document.getElementById("resumeButton");
     const exitMenuButton = document.getElementById("exitMenuButton");
+
+    let playerSelectedId = "putin";
+    let botSelectedId = "macron";
 
     function setPaused(paused) {
       pauseOverlay.hidden = !paused;
       arenaScreen.focus();
     }
 
-    // Pause menu actions are intentionally mouse-only.
-    [resumeButton, exitMenuButton].forEach((button) => {
+    function setSelectionPaused(paused) {
+      selectionPauseOverlay.hidden = !paused;
+      characterSelectScreen.focus();
+    }
+
+    function updateSelection(side) {
+      const selectedId = side === "player" ? playerSelectedId : botSelectedId;
+      const grid = side === "player" ? playerCharacterGrid : botCharacterGrid;
+      const selectedName = side === "player" ? playerSelectedName : botSelectedName;
+      const fighter = fighters.find((item) => item.id === selectedId);
+      selectedName.textContent = fighter ? fighter.name : "";
+
+      grid.querySelectorAll(".character-card").forEach((card) => {
+        const isSelected = card.dataset.characterId === selectedId;
+        card.classList.toggle("is-selected", isSelected);
+        card.setAttribute("aria-pressed", String(isSelected));
+      });
+    }
+
+    function createFighterCards(grid, side) {
+      fighters.forEach((fighter) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "character-card";
+        card.dataset.characterId = fighter.id;
+        card.setAttribute("aria-label", fighter.name);
+
+        const image = document.createElement("img");
+        image.src = fileUrl(fighter.file);
+        image.alt = fighter.name;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+
+        const name = document.createElement("span");
+        name.textContent = fighter.name;
+
+        card.appendChild(image);
+        card.appendChild(name);
+        card.addEventListener("click", () => {
+          if (side === "player") playerSelectedId = fighter.id;
+          else botSelectedId = fighter.id;
+          updateSelection(side);
+        });
+
+        grid.appendChild(card);
+      });
+      updateSelection(side);
+    }
+
+    function makeMouseOnly(button) {
       button.tabIndex = -1;
       button.addEventListener("mousedown", (event) => event.preventDefault());
       button.addEventListener("keydown", (event) => {
@@ -431,13 +736,34 @@
           event.stopPropagation();
         }
       });
+    }
+
+    [resumeButton, exitMenuButton, returnToSelectionButton, exitSelectionMenuButton]
+      .forEach(makeMouseOnly);
+
+    createFighterCards(playerCharacterGrid, "player");
+    createFighterCards(botCharacterGrid, "bot");
+
+    playButton.addEventListener("click", () => {
+      menuScreen.classList.add("is-hidden");
+      characterSelectScreen.hidden = false;
+      setSelectionPaused(false);
     });
 
     startFightButton.addEventListener("click", () => {
-      menuScreen.classList.add("is-hidden");
+      characterSelectScreen.hidden = true;
+      setSelectionPaused(false);
       arenaScreen.hidden = false;
       setPaused(false);
       arenaScreen.focus();
+    });
+
+    returnToSelectionButton.addEventListener("click", () => setSelectionPaused(false));
+
+    exitSelectionMenuButton.addEventListener("click", () => {
+      setSelectionPaused(false);
+      characterSelectScreen.hidden = true;
+      menuScreen.classList.remove("is-hidden");
     });
 
     resumeButton.addEventListener("click", () => setPaused(false));
@@ -446,13 +772,20 @@
       setPaused(false);
       arenaScreen.hidden = true;
       menuScreen.classList.remove("is-hidden");
-      // Return to the menu without forcing keyboard focus or an outline.
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !arenaScreen.hidden) {
+      if (event.key !== "Escape") return;
+
+      if (!arenaScreen.hidden) {
         event.preventDefault();
         setPaused(pauseOverlay.hidden);
+        return;
+      }
+
+      if (!characterSelectScreen.hidden) {
+        event.preventDefault();
+        setSelectionPaused(selectionPauseOverlay.hidden);
       }
     });
 
