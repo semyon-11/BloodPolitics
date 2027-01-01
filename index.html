@@ -164,33 +164,32 @@
 
     .start-button {
       appearance: none;
-      min-width: 286px;
-      min-height: 70px;
-      padding: 17px 38px 15px;
-      border: 1px solid rgba(228, 43, 58, .82);
-      border-radius: 2px;
-      color: #f5eee6;
-      background: linear-gradient(180deg, rgba(45, 10, 14, .94), rgba(17, 8, 10, .96));
+      min-width: 300px;
+      min-height: 76px;
+      padding: 18px 40px;
+      border: 2px solid #f5d7d9;
+      border-radius: 3px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #bd1829, #790d19);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .08),
-        0 0 0 1px rgba(0, 0, 0, .65),
-        0 12px 42px rgba(0, 0, 0, .48),
-        0 0 30px rgba(141, 12, 27, .2);
-      font: 700 23px/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      letter-spacing: .15em;
-      text-transform: uppercase;
+        inset 0 1px 0 rgba(255, 255, 255, .2),
+        0 0 0 2px rgba(0, 0, 0, .85),
+        0 12px 42px rgba(0, 0, 0, .62);
+      font: 800 25px/1.1 Arial, Helvetica, sans-serif;
+      letter-spacing: .055em;
+      text-shadow: 0 2px 2px rgba(0, 0, 0, .55);
       cursor: pointer;
       transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
     }
 
     .start-button:hover {
       transform: translateY(-3px);
-      border-color: #f14a57;
-      background: linear-gradient(180deg, rgba(105, 15, 24, .98), rgba(36, 8, 12, .98));
+      border-color: #ffffff;
+      background: linear-gradient(180deg, #df2638, #980f20);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .12),
-        0 0 0 1px rgba(0, 0, 0, .65),
-        0 14px 45px rgba(0, 0, 0, .58),
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        0 0 0 2px rgba(0, 0, 0, .75),
+        0 14px 45px rgba(0, 0, 0, .7),
         0 0 38px rgba(185, 18, 35, .35);
     }
 
@@ -214,8 +213,149 @@
       .portrait-card { width: clamp(190px, 11.5vw, 230px); }
     }
 
+    /* Arena screen */
+    .menu.is-hidden { display: none; }
+
+    .arena-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      overflow: hidden;
+      background: #080808;
+      isolation: isolate;
+    }
+
+    .arena-screen[hidden],
+    .pause-overlay[hidden] { display: none !important; }
+
+    .arena-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, .08) 0%, rgba(0, 0, 0, .04) 42%, rgba(0, 0, 0, .34) 100%),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/View_of_Oval_Office_in_2017.jpg/1280px-View_of_Oval_Office_in_2017.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform: scale(1.015);
+    }
+
+    .arena-vignette {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .52), transparent 22%, transparent 72%, rgba(0, 0, 0, .56)),
+        radial-gradient(ellipse at center, transparent 34%, rgba(0, 0, 0, .34) 100%);
+    }
+
+    .pause-button {
+      position: absolute;
+      top: 28px;
+      right: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 142px;
+      min-height: 58px;
+      padding: 12px 22px;
+      border: 2px solid rgba(255, 255, 255, .9);
+      border-radius: 4px;
+      color: #ffffff;
+      background: rgba(12, 12, 14, .92);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .58);
+      font: 800 19px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .06em;
+      text-shadow: 0 1px 2px #000;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .pause-button:hover {
+      background: #8f1321;
+      transform: translateY(-2px);
+    }
+
+    .pause-symbol {
+      font: 900 24px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: -.12em;
+    }
+
+    .pause-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, .68);
+      backdrop-filter: blur(7px);
+    }
+
+    .pause-dialog {
+      width: min(92vw, 460px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+      padding: 36px;
+      border: 2px solid rgba(255, 255, 255, .82);
+      border-top: 5px solid #c51b2c;
+      border-radius: 5px;
+      background: rgba(12, 12, 14, .98);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .8);
+    }
+
+    .pause-dialog h2 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font: 900 clamp(34px, 4vw, 46px)/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .09em;
+      text-align: center;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, .8);
+    }
+
+    .pause-action {
+      min-height: 64px;
+      padding: 16px 20px;
+      border: 2px solid #f5d7d9;
+      border-radius: 3px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #bd1829, #790d19);
+      font: 800 20px/1.15 Arial, Helvetica, sans-serif;
+      letter-spacing: .015em;
+      text-shadow: 0 2px 2px rgba(0, 0, 0, .55);
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .42);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+
+    .pause-action:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+      background: linear-gradient(180deg, #e02a3d, #a30f22);
+    }
+
+    .pause-action.secondary {
+      border-color: rgba(255, 255, 255, .88);
+      background: #29292d;
+    }
+
+    .pause-action.secondary:hover { background: #414147; }
+
+    @media (max-width: 1000px) {
+      .pause-button { top: 18px; right: 18px; }
+    }
+
+    @media (max-height: 600px) {
+      .pause-dialog { gap: 12px; padding: 24px; }
+      .pause-action { min-height: 56px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .start-button { transition: none; }
+      .start-button, .pause-button, .pause-action { transition: none; }
     }
   </style>
 </head>
@@ -227,9 +367,27 @@
 
     <section class="menu-content">
       <h1>Blood <span>Politics</span></h1>
-      <button class="start-button" type="button">Начать бой</button>
+      <button class="start-button" id="startFightButton" type="button">Начать бой</button>
     </section>
   </main>
+
+  <section class="arena-screen" id="arenaScreen" aria-label="Арена — Овальный кабинет" hidden>
+    <div class="arena-backdrop" aria-hidden="true"></div>
+    <div class="arena-vignette" aria-hidden="true"></div>
+
+    <button class="pause-button" id="pauseButton" type="button" aria-label="Пауза" aria-expanded="false">
+      <span class="pause-symbol" aria-hidden="true">Ⅱ</span>
+      <span>ПАУЗА</span>
+    </button>
+
+    <div class="pause-overlay" id="pauseOverlay" hidden>
+      <div class="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <h2 id="pauseTitle">ПАУЗА</h2>
+        <button class="pause-action" id="resumeButton" type="button">Продолжить бой</button>
+        <button class="pause-action secondary" id="exitMenuButton" type="button">Выйти в меню</button>
+      </div>
+    </div>
+  </section>
 
   <script>
     const portraits = [
@@ -253,6 +411,48 @@
       "?width=900";
 
     const middleIndex = (portraits.length - 1) / 2;
+
+    const menuScreen = document.querySelector(".menu");
+    const arenaScreen = document.getElementById("arenaScreen");
+    const startFightButton = document.getElementById("startFightButton");
+    const pauseButton = document.getElementById("pauseButton");
+    const pauseOverlay = document.getElementById("pauseOverlay");
+    const resumeButton = document.getElementById("resumeButton");
+    const exitMenuButton = document.getElementById("exitMenuButton");
+
+    function setPaused(paused) {
+      pauseOverlay.hidden = !paused;
+      pauseButton.setAttribute("aria-expanded", String(paused));
+      if (paused) resumeButton.focus();
+      else pauseButton.focus();
+    }
+
+    startFightButton.addEventListener("click", () => {
+      menuScreen.classList.add("is-hidden");
+      arenaScreen.hidden = false;
+      setPaused(false);
+      pauseButton.focus();
+    });
+
+    pauseButton.addEventListener("click", () => {
+      setPaused(pauseOverlay.hidden);
+    });
+
+    resumeButton.addEventListener("click", () => setPaused(false));
+
+    exitMenuButton.addEventListener("click", () => {
+      setPaused(false);
+      arenaScreen.hidden = true;
+      menuScreen.classList.remove("is-hidden");
+      startFightButton.focus();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !arenaScreen.hidden) {
+        event.preventDefault();
+        setPaused(pauseOverlay.hidden);
+      }
+    });
 
     portraits.forEach((portrait, index) => {
       const progress = (index - middleIndex) / middleIndex;
