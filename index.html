@@ -699,17 +699,9 @@
     }
 
     const arenaPlatforms = [
-      // Sofa cushions, chair tops, desk, coffee table and side tables.
-      { x: 108, y: 620, width: 344, kind:"left-sofa-seat" },
-      { x: 1148, y: 620, width: 344, kind:"right-sofa-seat" },
-      { x: 495, y: 600, width: 150, kind:"left-armchair-top" },
-      { x: 955, y: 600, width: 150, kind:"right-armchair-top" },
-      { x: 715, y: 620, width: 350, kind:"resolute-desk" },
-      { x: 18, y: 700, width: 94, kind:"left-side-table" },
-      { x: 1488, y: 700, width: 94, kind:"right-side-table" },
-      { x: 650, y: 710, width: 300, kind:"coffee-table" },
+      // One continuous fighting surface. All furniture is decorative background only.
       { x: 0, y: FLOOR_Y, width: WORLD_WIDTH, kind:"floor" }
-    ].sort((a,b)=>a.y-b.y);
+    ];
 
     const game = {
       keys: { left:false, right:false },
@@ -949,6 +941,53 @@
         c.fillRect(x+9,634,4,91);
       }
 
+      // Curved side walls and deep architectural reveals make the room read as an oval,
+      // seen from a clean side-on fighting-game camera rather than from above.
+      const sideShade=c.createLinearGradient(0,0,WORLD_WIDTH,0);
+      sideShade.addColorStop(0,"rgba(67,43,25,.24)");
+      sideShade.addColorStop(.12,"rgba(255,244,219,.03)");
+      sideShade.addColorStop(.5,"rgba(255,249,231,.08)");
+      sideShade.addColorStop(.88,"rgba(255,244,219,.03)");
+      sideShade.addColorStop(1,"rgba(67,43,25,.24)");
+      c.fillStyle=sideShade;
+      c.fillRect(0,45,WORLD_WIDTH,525);
+      c.strokeStyle="rgba(109,76,43,.27)";
+      c.lineWidth=7;
+      c.beginPath();
+      c.moveTo(0,48);
+      c.bezierCurveTo(165,64,210,35,340,48);
+      c.moveTo(1260,48);
+      c.bezierCurveTo(1390,35,1435,64,1600,48);
+      c.stroke();
+
+      // Brass wall sconces on the side panels.
+      for(const sx of [285,1315]){
+        c.save();
+        c.shadowColor="rgba(255,204,119,.45)";
+        c.shadowBlur=18;
+        fillRounded(c,sx-12,270,24,94,8,"#8b673b","#d7b874",3);
+        const glow=c.createLinearGradient(sx,276,sx,353);
+        glow.addColorStop(0,"#fff0c4");
+        glow.addColorStop(.5,"#e5bd75");
+        glow.addColorStop(1,"#9f7540");
+        fillRounded(c,sx-7,282,14,67,6,glow,"#79592f",2);
+        c.restore();
+        c.fillStyle="#d9bd83";
+        c.beginPath(); c.arc(sx,270,8,0,Math.PI*2); c.fill();
+      }
+
+      // A continuous chair rail and deeper baseboard emphasize the side elevation.
+      c.fillStyle="#6f4c2d";
+      c.fillRect(0,552,WORLD_WIDTH,9);
+      c.fillStyle="#e0c68f";
+      c.fillRect(0,561,WORLD_WIDTH,7);
+      c.fillStyle="#86603a";
+      c.fillRect(0,692,WORLD_WIDTH,8);
+      c.fillStyle="#d8bd82";
+      c.fillRect(0,700,WORLD_WIDTH,5);
+      c.fillStyle="rgba(39,24,15,.2)";
+      c.fillRect(0,705,WORLD_WIDTH,7);
+
       drawFlag(c,170,210,90,175,false);
       drawFlag(c,1340,210,90,175,true);
 
@@ -964,34 +1003,51 @@
       c.textAlign="center";
       c.fillText("★",800,72);
 
-      // Floor and a large blue oval rug with fine gold ornamentation.
+      // One level floor plane across the whole arena. The Oval Office's blue rug
+      // is decorative only; it never changes fighter height or collision.
       const floor=c.createLinearGradient(0,700,0,900);
-      floor.addColorStop(0,"#6f4b2e");
-      floor.addColorStop(.22,"#8a6038");
-      floor.addColorStop(1,"#3e281d");
+      floor.addColorStop(0,"#8b6745");
+      floor.addColorStop(.12,"#68472f");
+      floor.addColorStop(.5,"#513724");
+      floor.addColorStop(1,"#2d2019");
       c.fillStyle=floor;
       c.fillRect(0,700,WORLD_WIDTH,200);
-      c.fillStyle="#4a3325";
-      c.fillRect(0,700,WORLD_WIDTH,13);
-      const rug=c.createRadialGradient(800,810,80,800,810,760);
-      rug.addColorStop(0,"#253d61");
-      rug.addColorStop(.72,"#172d4d");
-      rug.addColorStop(1,"#0e2039");
+      c.fillStyle="#3d281c";
+      c.fillRect(0,700,WORLD_WIDTH,12);
+      c.fillStyle="#c3a16b";
+      c.fillRect(0,712,WORLD_WIDTH,5);
+      c.fillStyle="rgba(24,15,10,.3)";
+      c.fillRect(0,717,WORLD_WIDTH,3);
+
+      const rug=c.createLinearGradient(0,735,0,895);
+      rug.addColorStop(0,"#304b70");
+      rug.addColorStop(.18,"#243c5e");
+      rug.addColorStop(.8,"#152b4a");
+      rug.addColorStop(1,"#10223d");
       c.fillStyle=rug;
       c.beginPath();
-      c.ellipse(800,820,770,172,0,0,Math.PI*2);
+      c.ellipse(800,830,780,155,0,0,Math.PI*2);
       c.fill();
-      c.strokeStyle="#b99a5e";
-      c.lineWidth=7;
-      c.beginPath(); c.ellipse(800,820,744,150,0,0,Math.PI*2); c.stroke();
-      c.strokeStyle="rgba(224,199,137,.45)";
+      c.strokeStyle="#c5a66f";
+      c.lineWidth=8;
+      c.beginPath(); c.ellipse(800,830,755,137,0,0,Math.PI*2); c.stroke();
+      c.strokeStyle="rgba(231,210,165,.42)";
       c.lineWidth=2;
-      c.beginPath(); c.ellipse(800,820,715,128,0,0,Math.PI*2); c.stroke();
-      for(let i=0;i<44;i++){
-        const a=i*Math.PI*2/44;
-        const x=800+730*Math.cos(a), y=820+143*Math.sin(a);
-        c.fillStyle="#c5a66a";
-        c.beginPath(); c.arc(x,y,3.1,0,Math.PI*2); c.fill();
+      c.beginPath(); c.ellipse(800,830,730,116,0,0,Math.PI*2); c.stroke();
+      c.strokeStyle="rgba(220,196,148,.2)";
+      c.lineWidth=2;
+      for(let i=0;i<7;i++){
+        const yy=770+i*18;
+        c.beginPath();
+        c.moveTo(160,yy);
+        c.quadraticCurveTo(800,yy+8,1440,yy);
+        c.stroke();
+      }
+      for(let i=0;i<52;i++){
+        const a=i*Math.PI*2/52;
+        const x=800+744*Math.cos(a), y=830+132*Math.sin(a);
+        c.fillStyle="#d0b278";
+        c.beginPath(); c.arc(x,y,2.8,0,Math.PI*2); c.fill();
       }
     }
 
@@ -1420,20 +1476,12 @@
       entity.y+=entity.vy*dt;
       entity.grounded=false;
 
-      if(entity.vy>=0){
-        const newBottom=entity.y+entity.height;
-        let landing=null;
-        for(const platform of arenaPlatforms){
-          const overlaps=entity.x+entity.width>platform.x+5 && entity.x<platform.x+platform.width-5;
-          if(overlaps && oldBottom<=platform.y+5 && newBottom>=platform.y){
-            if(!landing || platform.y<landing.y) landing=platform;
-          }
-        }
-        if(landing){
-          entity.y=landing.y-entity.height;
-          entity.vy=0;
-          entity.grounded=true;
-        }
+      // Fighters collide only with the continuous flat arena floor.
+      const newBottom=entity.y+entity.height;
+      if(entity.vy>=0 && oldBottom<=FLOOR_Y+2 && newBottom>=FLOOR_Y){
+        entity.y=FLOOR_Y-entity.height;
+        entity.vy=0;
+        entity.grounded=true;
       }
       entity.attackTimer=Math.max(0,entity.attackTimer-dt);
       entity.hitTimer=Math.max(0,entity.hitTimer-dt);
