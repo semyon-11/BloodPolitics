@@ -314,6 +314,7 @@
     }
 
     .character-card {
+      appearance: none;
       min-width: 0;
       height: clamp(190px, 22vh, 232px);
       display: flex;
@@ -395,6 +396,9 @@
     }
 
     .selection-pause-overlay { z-index: 10; }
+
+    .character-select-screen:focus,
+    .arena-screen:focus { outline: none; }
     .selection-pause-dialog { z-index: 5; }
 
     @media (max-width: 1180px) {
