@@ -124,6 +124,34 @@
   </g>
 </g>
 
+<!-- Chair rail, baseboard and continuous polished floor -->
+<path d="M0 684 Q800 704 1600 684" fill="none" stroke="#76512f" stroke-width="13"/>
+<path d="M0 691 Q800 711 1600 691" fill="none" stroke="#d1b578" stroke-width="5"/>
+<rect y="700" width="1600" height="200" fill="url(#floor)"/>
+<path d="M0 709 H1600" stroke="#d2b17b" stroke-width="7"/>
+<path d="M0 720 H1600" stroke="#3a2519" stroke-width="4" opacity=".7"/>
+<!-- Long boards and subtle polished highlights -->
+<g stroke="#d8b482" stroke-opacity=".17" stroke-width="2">
+  <path d="M0 760 H1600 M0 812 H1600 M0 864 H1600"/>
+  <path d="M120 720 V900 M380 720 V900 M640 720 V900 M900 720 V900 M1160 720 V900 M1420 720 V900"/>
+</g>
+<g fill="none" stroke="#e2c18d" stroke-opacity=".09" stroke-width="2">
+  <path d="M55 744 Q250 736 430 744 T820 744 T1210 744 T1550 744"/>
+  <path d="M60 885 Q320 876 510 885 T950 885 T1515 885"/>
+</g>
+<g fill="none" stroke="#3b2519" stroke-opacity=".23" stroke-width="3">
+  <path d="M0 786 Q400 777 800 786 T1600 786 M0 840 Q400 831 800 840 T1600 840"/>
+</g>
+<!-- A properly scaled, flat oval rug: it sits on the floor and leaves a visible wood border. -->
+<ellipse cx="800" cy="824" rx="754" ry="82" fill="#182c48" opacity=".22"/>
+<ellipse cx="800" cy="820" rx="740" ry="76" fill="url(#blueRug)" stroke="#b9965d" stroke-width="9"/>
+<ellipse cx="800" cy="820" rx="718" ry="62" fill="url(#rugMotif)" stroke="#d6bd85" stroke-width="2.5"/>
+<ellipse cx="800" cy="820" rx="690" ry="47" fill="none" stroke="#a98b57" stroke-width="3" stroke-dasharray="4 8"/>
+<ellipse cx="800" cy="820" rx="188" ry="34" fill="#243f62" stroke="#c7a66c" stroke-width="5" opacity=".88"/>
+<ellipse cx="800" cy="820" rx="170" ry="26" fill="none" stroke="#d8c18e" stroke-opacity=".68" stroke-width="2"/>
+<path d="M800 793 L811 812 L835 813 L818 827 L826 848 L800 835 L774 848 L782 827 L765 813 L789 812Z" fill="#b8995c" opacity=".38"/>
+
+
 <!-- Flags behind the desk -->
 <g transform="translate(580 380) scale(.88)"><use href="#americanFlag"/></g>
 <g transform="translate(986 380) scale(.88)"><use href="#presidentialFlag"/></g>
@@ -224,33 +252,6 @@
 </g>
 
 <!-- Open wall and clear floor edges: no plants overlap the side furnishings. -->
-
-<!-- Chair rail, baseboard and continuous polished floor -->
-<path d="M0 684 Q800 704 1600 684" fill="none" stroke="#76512f" stroke-width="13"/>
-<path d="M0 691 Q800 711 1600 691" fill="none" stroke="#d1b578" stroke-width="5"/>
-<rect y="700" width="1600" height="200" fill="url(#floor)"/>
-<path d="M0 709 H1600" stroke="#d2b17b" stroke-width="7"/>
-<path d="M0 720 H1600" stroke="#3a2519" stroke-width="4" opacity=".7"/>
-<!-- Long boards and subtle polished highlights -->
-<g stroke="#d8b482" stroke-opacity=".17" stroke-width="2">
-  <path d="M0 760 H1600 M0 812 H1600 M0 864 H1600"/>
-  <path d="M120 720 V900 M380 720 V900 M640 720 V900 M900 720 V900 M1160 720 V900 M1420 720 V900"/>
-</g>
-<g fill="none" stroke="#e2c18d" stroke-opacity=".09" stroke-width="2">
-  <path d="M55 744 Q250 736 430 744 T820 744 T1210 744 T1550 744"/>
-  <path d="M60 885 Q320 876 510 885 T950 885 T1515 885"/>
-</g>
-<g fill="none" stroke="#3b2519" stroke-opacity=".23" stroke-width="3">
-  <path d="M0 786 Q400 777 800 786 T1600 786 M0 840 Q400 831 800 840 T1600 840"/>
-</g>
-<!-- A properly scaled, flat oval rug: it sits on the floor and leaves a visible wood border. -->
-<ellipse cx="800" cy="824" rx="754" ry="82" fill="#182c48" opacity=".22"/>
-<ellipse cx="800" cy="820" rx="740" ry="76" fill="url(#blueRug)" stroke="#b9965d" stroke-width="9"/>
-<ellipse cx="800" cy="820" rx="718" ry="62" fill="url(#rugMotif)" stroke="#d6bd85" stroke-width="2.5"/>
-<ellipse cx="800" cy="820" rx="690" ry="47" fill="none" stroke="#a98b57" stroke-width="3" stroke-dasharray="4 8"/>
-<ellipse cx="800" cy="820" rx="188" ry="34" fill="#243f62" stroke="#c7a66c" stroke-width="5" opacity=".88"/>
-<ellipse cx="800" cy="820" rx="170" ry="26" fill="none" stroke="#d8c18e" stroke-opacity=".68" stroke-width="2"/>
-<path d="M800 793 L811 812 L835 813 L818 827 L826 848 L800 835 L774 848 L782 827 L765 813 L789 812Z" fill="#b8995c" opacity=".38"/>
 
 <!-- Soft vignette and daylight ambience -->
 <rect width="1600" height="900" fill="url(#daylight)" opacity=".08"/>
