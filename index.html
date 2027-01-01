@@ -149,8 +149,8 @@
       margin: 0;
       color: var(--paper);
       font-family: var(--ui-font);
-      font-size: var(--ui-font-size);
-      line-height: 1.1;
+      font-size: clamp(64px, 7.2vw, 112px);
+      line-height: .88;
       font-weight: 900;
       letter-spacing: .055em;
       text-transform: uppercase;
@@ -212,7 +212,7 @@
     @media (max-height: 720px) {
       .portrait-card { height: 60vh; min-height: 340px; }
       .menu-content { bottom: 38px; gap: 22px; }
-      h1 { font-size: var(--ui-font-size); }
+      h1 { font-size: clamp(56px, 6.6vw, 88px); line-height: .88; }
       .start-button { min-height: var(--ui-control-height); }
     }
 
